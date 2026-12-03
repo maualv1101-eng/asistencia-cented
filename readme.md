@@ -1,3 +1,7 @@
+
+Ícono de MD
+entrega_cented_2027/readme
+
 # 🎓 Aula Digital & Control de Asistencia — Grupo CENTED Academy Pro Education
 
 Portal web progresivo (PWA) oficial del **Departamento de Sistemas Informáticos** de **Grupo CENTED Academy Pro Education** (El Salvador), diseñado para el registro de asistencia estudiantil, gestión de claves de acceso, comunicación anónima con docentes y enlace directo al Aula Digital.
@@ -56,4 +60,7 @@ asistencia-cented/
 ## 📄 Créditos
 
 - **Autor:** Tec. Mauricio Alvarado — Departamento de Sistemas Informáticos
+- **Soporte técnico:** [soporte@grupocented.fyi](mailto:soporte@grupocented.fyi)
 - **Institución:** Grupo CENTED Academy Pro Education (El Salvador)
+
+Analizando
