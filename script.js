@@ -1563,8 +1563,10 @@ function crearReproductorVideoAula(val, secOpts = {}) {
   video.loop = true;
   video.muted = true;
   video.defaultMuted = true;
+  video.volume = 0;
   video.playsInline = true;
   video.controls = false;
+  video.disablePictureInPicture = true;
   video.setAttribute("muted", "");
   video.setAttribute("loop", "");
   video.setAttribute("autoplay", "");
@@ -1572,11 +1574,25 @@ function crearReproductorVideoAula(val, secOpts = {}) {
   video.preload = "auto";
   video.src = fuentes[0];
 
+  // Bloqueo estricto de sonido y bucle continuo
+  video.addEventListener("volumechange", () => {
+    if (!video.muted || video.volume > 0) {
+      video.muted = true;
+      video.volume = 0;
+    }
+  });
+  video.addEventListener("ended", () => {
+    video.currentTime = 0;
+    video.muted = true;
+    video.play().catch(() => {});
+  });
+
   video.addEventListener("loadedmetadata", () => {
     if (crop === "auto" && video.videoWidth > 0 && video.videoHeight > 0) {
       wrap.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
     }
     video.muted = true;
+    video.volume = 0;
     video.play().catch(() => {});
   });
 
@@ -1874,6 +1890,18 @@ function observarAnimacionesScrollAula() {
   });
 }
 
+let aulaFetchEnCurso = false;
+
+async function intentarLeerAulaDesdeUrl(baseUrl) {
+  const url = baseUrl + (baseUrl.includes("?") ? "&" : "?") + "action=obtener_aula_digital&_t=" + Date.now();
+  const resp = await fetch(url, { method: "GET", redirect: "follow" });
+  if (!resp.ok) throw new Error("HTTP " + resp.status);
+  const rawText = await resp.text();
+  const json = JSON.parse(rawText);
+  if (json && json.ok && json.config) return json.config;
+  throw new Error("Respuesta sin configuración de Aula");
+}
+
 async function cargarAulaDigitalPortal(forzar = false) {
   const badge = document.getElementById("aula-sync-badge");
   let inicial = DEFAULT_AULA_CONFIG;
@@ -1885,32 +1913,45 @@ async function cargarAulaDigitalPortal(forzar = false) {
     }
   } catch (_) {}
   renderizarAulaDigitalPortal(inicial);
+
+  if (aulaFetchEnCurso && !forzar) return;
+  aulaFetchEnCurso = true;
   if (badge) badge.textContent = "⏳ Sincronizando...";
 
   try {
-    const url = EVA_DOC_AULA_URL + "?action=obtener_aula_digital&_t=" + Date.now();
-    const resp = await fetch(url, { method: "GET", cache: "no-store", redirect: "follow" });
-    if (!resp.ok) throw new Error("HTTP " + resp.status);
-    const rawText = await resp.text();
-    let json;
-    try {
-      json = JSON.parse(rawText);
-    } catch (_) {
-      if (badge) badge.textContent = "⚠️ Falta nueva implementación en EVA-DOC";
-      if (forzar) mostrarToast("EVA-DOC aún responde con la versión anterior. Publica una Nueva versión en Apps Script.", "error");
-      return;
+    let configRemota = null;
+    let ultimoError = null;
+    const endpoints = [EVA_DOC_AULA_URL];
+    if (typeof SCRIPT_URL === "string" && SCRIPT_URL && SCRIPT_URL !== EVA_DOC_AULA_URL) {
+      endpoints.push(SCRIPT_URL);
     }
-    if (json && json.ok && json.config) {
-      try { localStorage.setItem(AULA_CACHE_KEY, JSON.stringify(json.config)); } catch (_) {}
-      renderizarAulaDigitalPortal(json.config);
+
+    for (const ep of endpoints) {
+      try {
+        configRemota = await intentarLeerAulaDesdeUrl(ep);
+        if (configRemota) break;
+      } catch (e) {
+        ultimoError = e;
+      }
+    }
+
+    if (configRemota) {
+      try { localStorage.setItem(AULA_CACHE_KEY, JSON.stringify(configRemota)); } catch (_) {}
+      renderizarAulaDigitalPortal(configRemota);
       if (badge) {
         const h = new Date().toLocaleTimeString("es-SV", { hour: "2-digit", minute: "2-digit" });
         badge.textContent = "✓ Sincronizado (" + h + ")";
       }
       if (forzar) mostrarToast("Aula Digital sincronizada con EVA-DOC.", "success");
+    } else {
+      throw ultimoError || new Error("Sin conexión con EVA-DOC");
     }
   } catch (err) {
-    if (badge) badge.textContent = "⚠️ Modo local";
-    if (forzar) mostrarToast("No se pudo conectar con EVA-DOC (" + (err?.message || "red") + ").", "error");
+    if (badge) badge.textContent = "⚠️ Modo local (revisar acceso en EVA-DOC)";
+    if (forzar) {
+      mostrarToast("No se pudo conectar con EVA-DOC. Verifica que el despliegue esté en 'Cualquier usuario'.", "error");
+    }
+  } finally {
+    aulaFetchEnCurso = false;
   }
 }
