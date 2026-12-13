@@ -581,6 +581,154 @@
       .eva-503-btn-primary { background: #2563eb; color: #ffffff; }
       .eva-503-btn-secondary { background: #e2e8f0; color: #334155; }
       @keyframes evaFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+      /* ── AULA DIGITAL INTEGRADA (ESTILO NEO-BRUTALIST + ANIMACIONES SUTILES) ── */
+      @keyframes aulaFadeInUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .aula-topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem;
+      }
+      .aula-welcome-card {
+        border: var(--bw) solid var(--fg);
+        border-radius: var(--br);
+        background: var(--bg);
+        padding: 1.15rem;
+        box-shadow: 5px 5px 0 var(--fg);
+        margin-bottom: 1.15rem;
+        animation: aulaFadeInUp .35s ease both;
+      }
+      .aula-welcome-head {
+        display: flex; align-items: center; gap: .85rem; flex-wrap: wrap;
+        margin-bottom: .85rem; padding-bottom: .75rem;
+        border-bottom: 2px dashed var(--fg);
+      }
+      .aula-welcome-logo {
+        width: 58px; height: 58px; object-fit: contain;
+        border: 2px solid var(--fg); border-radius: 10px;
+        background: #fff; padding: 3px; flex-shrink: 0;
+      }
+      .aula-week-badge {
+        display: inline-flex; align-items: center; gap: .35rem;
+        background: var(--fg); color: var(--bg);
+        font-size: .74rem; font-weight: 800; letter-spacing: .04em;
+        padding: .25rem .6rem; border-radius: 6px; text-transform: uppercase;
+      }
+      .aula-bilingual-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: .85rem;
+      }
+      .aula-lang-box {
+        border: 2px solid var(--fg); border-radius: 10px;
+        padding: .8rem; background: var(--surface, rgba(0,0,0,.02));
+        font-size: .86rem; line-height: 1.5; white-space: pre-line;
+      }
+      .aula-lang-box h4 {
+        margin: 0 0 .4rem; font-size: .92rem; font-weight: 800;
+      }
+      .aula-section-card {
+        border: var(--bw) solid var(--fg);
+        border-radius: var(--br);
+        background: var(--bg);
+        padding: 1.1rem;
+        box-shadow: 4px 4px 0 var(--fg);
+        margin-bottom: 1.1rem;
+        animation: aulaFadeInUp .4s ease both;
+        transition: transform .18s ease, box-shadow .18s ease;
+      }
+      .aula-section-card:hover {
+        transform: translate(-1px, -2px);
+        box-shadow: 6px 6px 0 var(--fg);
+      }
+      .aula-sec-title {
+        margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 900;
+        text-transform: uppercase; letter-spacing: .02em;
+      }
+      .aula-sec-meta {
+        display: flex; flex-wrap: wrap; gap: .45rem; align-items: center;
+        margin-bottom: .65rem;
+      }
+      .aula-tema-pill {
+        display: inline-block; padding: .2rem .55rem;
+        border: 2px solid var(--fg); border-radius: 6px;
+        font-size: .78rem; font-weight: 800;
+        background: #fef08a; color: #111827;
+      }
+      html[data-theme="dark"] .aula-tema-pill { background: #ca8a04; color: #fff; }
+      .aula-sec-desc {
+        font-size: .88rem; line-height: 1.55; white-space: pre-line;
+        margin-bottom: .85rem; opacity: .92;
+      }
+      .aula-video-frame {
+        position: relative; width: 100%; aspect-ratio: 16 / 9;
+        border: var(--bw) solid var(--fg); border-radius: 10px;
+        overflow: hidden; background: #0f172a;
+        box-shadow: 5px 5px 0 var(--fg);
+        margin-bottom: .9rem;
+      }
+      .aula-video-frame video,
+      .aula-video-frame iframe {
+        width: 100%; height: 100%; object-fit: cover; border: 0; display: block;
+      }
+      .aula-img-wrap {
+        border: var(--bw) solid var(--fg); border-radius: 10px;
+        overflow: hidden; box-shadow: 4px 4px 0 var(--fg);
+        margin-bottom: .9rem; background: #fff;
+      }
+      .aula-img-wrap img {
+        width: 100%; max-height: 320px; object-fit: cover; display: block;
+      }
+      .aula-links-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: .65rem;
+      }
+      .aula-preview-card {
+        display: flex; align-items: center; gap: .7rem;
+        padding: .75rem .85rem;
+        border: var(--bw) solid var(--fg); border-radius: 10px;
+        background: var(--bg); color: var(--fg);
+        text-decoration: none;
+        box-shadow: 3px 3px 0 var(--fg);
+        transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      }
+      .aula-preview-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--fg);
+      }
+      .aula-preview-card:active {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0 var(--fg);
+      }
+      .aula-preview-icon {
+        width: 38px; height: 38px; border-radius: 8px;
+        border: 2px solid var(--fg); display: flex;
+        align-items: center; justify-content: center;
+        font-size: 1.15rem; flex-shrink: 0; background: #f8fafc;
+        overflow: hidden;
+      }
+      html[data-theme="dark"] .aula-preview-icon { background: #1e293b; }
+      .aula-preview-icon img { width: 22px; height: 22px; object-fit: contain; }
+      .aula-preview-body { min-width: 0; flex: 1; }
+      .aula-preview-title {
+        font-weight: 800; font-size: .86rem; line-height: 1.25;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .aula-preview-sub {
+        font-size: .75rem; opacity: .75; margin-top: 2px;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .aula-preview-domain {
+        font-size: .68rem; font-weight: 700; opacity: .65;
+        text-transform: uppercase; letter-spacing: .03em; margin-top: 2px;
+      }
+      .aula-footer-card {
+        border: var(--bw) solid var(--fg); border-radius: var(--br);
+        padding: 1rem; text-align: center; box-shadow: 4px 4px 0 var(--fg);
+        background: var(--bg); margin-top: .5rem;
+      }
+
     </style>
   </head>
   <body>
@@ -695,11 +843,11 @@
             <span class="btn-text">Generar Mi Clave Única</span>
             <span class="btn-arrow">→</span>
           </button>
-          <a class="btn-retro" href="https://maualvarado1101.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">
+          <button type="button" class="btn-retro" id="btn-menu-aula">
             <span class="btn-num">03</span>
             <span class="btn-text">Ir al Aula Digital</span>
-            <span class="btn-arrow">↗</span>
-          </a>
+            <span class="btn-arrow">→</span>
+          </button>
           <button type="button" class="btn-retro" id="btn-menu-mystery">
             <span class="btn-num">04</span>
             <span class="btn-text">Caja del Misterio</span>
@@ -943,6 +1091,18 @@
           </div>
         </form>
       </section>
+
+      <!-- ── VISTA 03: AULA DIGITAL INTEGRADA ── -->
+      <section id="view-aula-digital" class="card-view">
+        <div class="aula-topbar">
+          <button type="button" class="btn-secondary" id="btn-back-aula" style="padding:.55rem .95rem;font-size:.85rem;">← Volver al Menú</button>
+          <button type="button" class="btn-secondary" id="btn-refresh-aula" style="padding:.55rem .95rem;font-size:.82rem;">🔄 Actualizar</button>
+        </div>
+        <div id="aula-welcome-mount"></div>
+        <div id="aula-sections-mount"></div>
+        <div id="aula-footer-mount"></div>
+      </section>
+
     </main>
 
     <script src="script.js"></script>
