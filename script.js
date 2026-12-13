@@ -149,12 +149,20 @@ function mostrarToast(mensaje, tipo = "info") {
 }
 
 function cambiarVista(idVista) {
+  if (idVista === "view-aula-digital") {
+    document.body.classList.add("aula-fullscreen");
+  } else {
+    document.body.classList.remove("aula-fullscreen");
+  }
   document.querySelectorAll(".card-view").forEach((vista) => {
     vista.classList.remove("active");
   });
   const destino = document.getElementById(idVista);
   if (destino) {
     destino.classList.add("active");
+  }
+  if (idVista === "view-aula-digital") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 }
 
@@ -1337,13 +1345,13 @@ document.addEventListener("DOMContentLoaded", () => {
 window.addEventListener("load", inicializarGoogleAutoFill);
 
 
-// ── AULA DIGITAL INTEGRADA (CALENDARIO AUTO + BLOQUES + DRIVE) ───────
+// ── AULA DIGITAL INTEGRADA (ESTILO WIX MINIMALISTA + INTERCALADO + VIDEO AUTO-CROP) ──
 
 const EVA_DOC_AULA_URL = "https://script.google.com/macros/s/AKfycbweocY41s3QV323SfiFz7HdOOUalP9yR5PsMDkeNCXFgnO2gwA-5ycSxOcMOhG4Dqpm/exec";
-const AULA_CACHE_KEY = "cented_aula_digital_cache_v1";
+const AULA_CACHE_KEY = "cented_aula_digital_cache_v2";
 
 const DEFAULT_AULA_CONFIG = {
-  version: 1,
+  version: 2,
   bienvenida: {
     modo: "auto",
     tituloEn: "Welcome to your morning classes!",
@@ -1362,6 +1370,9 @@ const DEFAULT_AULA_CONFIG = {
       semanaManual: "",
       descripcion: "bajo normalización BY GRUPO CENTED ACADEMY PRO EDUCATION",
       videoId: "1LTVhB2VxV84ysARK4M9gY6GTxBq3ijvV",
+      videoCrop: "auto",
+      videoWidth: 0,
+      videoHeight: 0,
       imagenId: "",
       links: [
         { titulo: "TECLADO - click", subtitulo: "Práctica de mecanografía en línea", url: "https://www.typing.com/es/student/tests", icono: "⌨️", preview: true },
@@ -1377,6 +1388,9 @@ const DEFAULT_AULA_CONFIG = {
       semanaManual: "",
       descripcion: "Material práctico y recursos del módulo de dirección.",
       videoId: "1lUEDUTL1ZP79DkgDndZL2nOmADAIbYhs",
+      videoCrop: "auto",
+      videoWidth: 0,
+      videoHeight: 0,
       imagenId: "",
       links: [
         { titulo: "Carpeta de Práctica (Dropbox)", subtitulo: "Descargar archivos base de clase", url: "https://www.dropbox.com/scl/fo/psrvu258w6j7ltltul6ak/AImKBcMLrcWTrOKk6SaQCwA?rlkey=mobo4nctc3c8mqm4ayvulb4pg&st=0pjod1ya&dl=0", icono: "📁", preview: true },
@@ -1391,6 +1405,9 @@ const DEFAULT_AULA_CONFIG = {
       semanaManual: "",
       descripcion: "Acceso a guías, prácticas y recursos del grupo matutino.",
       videoId: "1wEEhc-rklNcyNTkkrEUiB-6Za0B8_Gk2",
+      videoCrop: "auto",
+      videoWidth: 0,
+      videoHeight: 0,
       imagenId: "",
       links: [
         { titulo: "Entrar al Módulo de Clase", subtitulo: "Grupo Mañana — Recursos activos", url: "https://maualvarado1101.wixsite.com/my-site-1/blank-10-1#Section%209", icono: "☀️", preview: true }
@@ -1404,6 +1421,9 @@ const DEFAULT_AULA_CONFIG = {
       semanaManual: "",
       descripcion: "Acceso a guías, prácticas y recursos del grupo vespertino.",
       videoId: "1RrWmj32lL62qoMphlP_L3lJRpNiOdKgw",
+      videoCrop: "auto",
+      videoWidth: 0,
+      videoHeight: 0,
       imagenId: "",
       links: [
         { titulo: "Entrar al Módulo de Clase", subtitulo: "Grupo Tarde — Recursos activos", url: "https://maualvarado1101.wixsite.com/my-site-1/blank-10-1#Section%209", icono: "🌤️", preview: true }
@@ -1417,6 +1437,9 @@ const DEFAULT_AULA_CONFIG = {
       semanaManual: "",
       descripcion: "Colección oficial de páginas para descargar imágenes de alta calidad, quitar fondos, aplicar texturas, medir en px/cm, crear paletas de color y generar o mejorar imágenes con IA.",
       videoId: "",
+      videoCrop: "auto",
+      videoWidth: 0,
+      videoHeight: 0,
       imagenId: "",
       links: [
         { titulo: "Pinterest", subtitulo: "Descargar imágenes de alta calidad", url: "https://es.pinterest.com/", icono: "🖼️", preview: true },
@@ -1448,6 +1471,9 @@ const DEFAULT_AULA_CONFIG = {
       semanaManual: "",
       descripcion: "Antes de subir cualquier archivo (Word, PDF, imagen, ZIP, etc.), cámbiale el nombre usando este formato obligatorio (sin espacios ni tildes):\n\nNombreApellido_Practica_Fecha\nEjemplo: JuanPerez_Practica1_12-12-2027\n\nPasos para subirlo:\n1. Renombra tu archivo con el formato indicado.\n2. Entra al buzón de entregas aquí abajo.\n3. Haz clic en \"More\" > \"Upload files\" (o arrastra el archivo a la pantalla) y espera a que cargue.",
       videoId: "",
+      videoCrop: "auto",
+      videoWidth: 0,
+      videoHeight: 0,
       imagenId: "",
       links: [
         { titulo: "Abrir Buzón de Entregas (Filebin)", subtitulo: "Sube tu archivo como NombreApellido_Practica_Fecha", url: "https://filebin.net/8cdnvv6pjl29abcq", icono: "📤", preview: true }
@@ -1472,11 +1498,8 @@ function calcularCalendarioAulaSV() {
   }
   const day = svDate.getDay();
   const lunes = new Date(svDate.getFullYear(), svDate.getMonth(), svDate.getDate());
-  if (day === 0) {
-    lunes.setDate(lunes.getDate() + 1);
-  } else {
-    lunes.setDate(lunes.getDate() - (day - 1));
-  }
+  if (day === 0) lunes.setDate(lunes.getDate() + 1);
+  else lunes.setDate(lunes.getDate() - (day - 1));
   const martes = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + 1);
 
   const tmp = new Date(Date.UTC(lunes.getFullYear(), lunes.getMonth(), lunes.getDate()));
@@ -1490,8 +1513,8 @@ function calcularCalendarioAulaSV() {
 
   return {
     semana,
-    fechaEs: `Hoy es lunes ${lunes.getDate()} y martes ${martes.getDate()} de ${mesesEs[martes.getMonth()]} del ${martes.getFullYear()}, Semana ${semana}.`,
-    fechaEn: `Today is Monday, ${mesesEn[lunes.getMonth()]} ${lunes.getDate()}, and Tuesday, ${mesesEn[martes.getMonth()]} ${martes.getDate()}, ${martes.getFullYear()}, Week ${semana}.`
+    fechaEsCorto: `lunes ${lunes.getDate()} y martes ${martes.getDate()} de ${mesesEs[martes.getMonth()]} del ${martes.getFullYear()}, Semana ${semana}`,
+    fechaEnCorto: `Monday, ${mesesEn[lunes.getMonth()]} ${lunes.getDate()}, and Tuesday, ${mesesEn[martes.getMonth()]} ${martes.getDate()}, ${martes.getFullYear()}, Week ${semana}`
   };
 }
 
@@ -1511,36 +1534,68 @@ function extraerDriveIdAula(val) {
   return "";
 }
 
-function crearReproductorVideoAula(val) {
+function crearReproductorVideoAula(val, secOpts = {}) {
   const s = String(val || "").trim();
   if (!s) return null;
   const wrap = document.createElement("div");
-  wrap.className = "aula-video-frame";
-  const driveId = extraerDriveIdAula(s);
-  const srcDirecto = driveId
-    ? "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(driveId)
-    : (/^https?:\/\//i.test(s) ? s : "");
-  if (!srcDirecto) return null;
+  wrap.className = "aula-media-frame";
 
+  // Aplicar proporción inicial (si ya fue detectada o elegida en EVA-DOC) para evitar marcos negros
+  const crop = secOpts.videoCrop || "auto";
+  if (crop !== "auto" && /^\d+\/\d+$/.test(crop)) {
+    wrap.style.aspectRatio = crop.replace("/", " / ");
+  } else if (secOpts.videoWidth > 0 && secOpts.videoHeight > 0) {
+    wrap.style.aspectRatio = `${secOpts.videoWidth} / ${secOpts.videoHeight}`;
+  } else {
+    wrap.style.aspectRatio = "3 / 4";
+  }
+
+  const driveId = extraerDriveIdAula(s);
+  const fuentes = driveId
+    ? [
+        `https://drive.usercontent.google.com/download?id=${encodeURIComponent(driveId)}&export=download&confirm=t`,
+        `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}`
+      ]
+    : (/^https?:\/\//i.test(s) ? [s] : []);
+  if (!fuentes.length) return null;
+
+  let intento = 0;
   const video = document.createElement("video");
   video.autoplay = true;
   video.loop = true;
   video.muted = true;
+  video.defaultMuted = true;
   video.playsInline = true;
+  video.controls = false;
   video.setAttribute("muted", "");
+  video.setAttribute("loop", "");
+  video.setAttribute("autoplay", "");
   video.setAttribute("playsinline", "");
-  video.preload = "metadata";
-  video.src = srcDirecto;
+  video.preload = "auto";
+  video.src = fuentes[0];
+
+  video.addEventListener("loadedmetadata", () => {
+    if (crop === "auto" && video.videoWidth > 0 && video.videoHeight > 0) {
+      wrap.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+    }
+    video.muted = true;
+    video.play().catch(() => {});
+  });
 
   video.addEventListener("error", () => {
+    intento += 1;
+    if (intento < fuentes.length) {
+      video.src = fuentes[intento];
+      return;
+    }
     if (!driveId) return;
     wrap.innerHTML = "";
     const iframe = document.createElement("iframe");
-    iframe.src = "https://drive.google.com/file/d/" + encodeURIComponent(driveId) + "/preview?autoplay=1&mute=1";
+    iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview?autoplay=1&mute=1`;
     iframe.allow = "autoplay; encrypted-media";
     iframe.loading = "lazy";
     wrap.appendChild(iframe);
-  }, { once: true });
+  });
 
   wrap.appendChild(video);
   return wrap;
@@ -1569,9 +1624,7 @@ function crearTarjetaEnlaceAula(lk) {
     fav.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=64";
     fav.alt = "";
     fav.loading = "lazy";
-    fav.addEventListener("error", () => {
-      iconBox.textContent = lk.icono || "🔗";
-    });
+    fav.addEventListener("error", () => { iconBox.textContent = lk.icono || "🔗"; });
     iconBox.appendChild(fav);
   } else {
     iconBox.textContent = lk.icono || "🔗";
@@ -1604,175 +1657,199 @@ function crearTarjetaEnlaceAula(lk) {
   return a;
 }
 
+function crearParrafoBienvenida(titulo, textoFecha, cuerpo, esAuto) {
+  const wrap = document.createElement("div");
+  wrap.className = "aula-welcome-block aula-welcome-copy";
+  if (titulo) {
+    wrap.appendChild(document.createTextNode(titulo + " "));
+  }
+  if (esAuto && textoFecha) {
+    wrap.appendChild(document.createTextNode(textoFecha.prefix));
+    const span = document.createElement("span");
+    span.className = "aula-date-highlight";
+    span.textContent = textoFecha.highlight;
+    wrap.appendChild(span);
+    wrap.appendChild(document.createTextNode(". "));
+  }
+  if (cuerpo) {
+    wrap.appendChild(document.createTextNode(cuerpo));
+  }
+  return wrap;
+}
+
 function renderizarAulaDigitalPortal(config) {
   const cfg = config || DEFAULT_AULA_CONFIG;
   const cal = calcularCalendarioAulaSV();
 
-  // 1. Bienvenida
+  // 1. Bienvenida centrada minimalista
   const wMount = document.getElementById("aula-welcome-mount");
   if (wMount) {
     wMount.innerHTML = "";
     const b = cfg.bienvenida || DEFAULT_AULA_CONFIG.bienvenida;
-    const card = document.createElement("div");
-    card.className = "aula-welcome-card";
+    const hero = document.createElement("div");
+    hero.className = "aula-hero-centered";
 
-    const head = document.createElement("div");
-    head.className = "aula-welcome-head";
-    if (b.logoId) {
-      const img = document.createElement("img");
-      img.className = "aula-welcome-logo";
-      img.src = resolverUrlDriveImagen(b.logoId);
-      img.alt = "Logo CENTED";
-      img.addEventListener("error", () => { img.src = "LOGO-lite.png"; }, { once: true });
-      head.appendChild(img);
-    }
+    const brand = document.createElement("div");
+    brand.className = "aula-hero-brand";
+    const logo = document.createElement("img");
+    logo.className = "aula-hero-logo";
+    logo.src = b.logoId ? resolverUrlDriveImagen(b.logoId) : "LOGO-lite.png";
+    logo.alt = "Grupo CENTED";
+    logo.addEventListener("error", () => { logo.src = "LOGO-lite.png"; }, { once: true });
+    brand.appendChild(logo);
 
-    const headInfo = document.createElement("div");
-    const badge = document.createElement("span");
-    badge.className = "aula-week-badge";
-    badge.textContent = "📅 Semana " + cal.semana + " · Aula Digital";
-    const h3 = document.createElement("h3");
-    h3.style.cssText = "margin:.35rem 0 0;font-size:1.05rem;font-weight:900;";
-    h3.textContent = "CENTRO TÉCNICO · GRUPO CENTED ACADEMY PRO EDUCATION";
-    headInfo.appendChild(badge);
-    headInfo.appendChild(h3);
-    head.appendChild(headInfo);
-    card.appendChild(head);
+    const bTxt = document.createElement("div");
+    bTxt.className = "aula-hero-brand-text";
+    bTxt.innerHTML =
+      '<div class="aula-hero-brand-title">GRUPO CENTED</div>' +
+      '<div class="aula-hero-brand-sub">ACADEMY PRO EDUCATION</div>';
+    brand.appendChild(bTxt);
+    hero.appendChild(brand);
 
-    const grid = document.createElement("div");
-    grid.className = "aula-bilingual-grid";
-
-    const boxEn = document.createElement("div");
-    boxEn.className = "aula-lang-box";
-    const hEn = document.createElement("h4");
-    hEn.textContent = b.tituloEn || "Welcome to your morning classes!";
-    const pEn = document.createElement("div");
-    pEn.textContent = ((b.modo || "auto") === "auto" ? cal.fechaEn + " " : "") + (b.cuerpoEn || "");
-    boxEn.appendChild(hEn);
-    boxEn.appendChild(pEn);
-
-    const boxEs = document.createElement("div");
-    boxEs.className = "aula-lang-box";
-    const hEs = document.createElement("h4");
-    hEs.textContent = b.tituloEs || "¡Sean bienvenidos a sus clases matutinas!";
-    const pEs = document.createElement("div");
-    pEs.textContent = ((b.modo || "auto") === "auto" ? cal.fechaEs + " " : "") + (b.cuerpoEs || "");
-    boxEs.appendChild(hEs);
-    boxEs.appendChild(pEs);
-
-    grid.appendChild(boxEn);
-    grid.appendChild(boxEs);
-    card.appendChild(grid);
+    const esAuto = (b.modo || "auto") === "auto";
+    hero.appendChild(crearParrafoBienvenida(
+      b.tituloEn || "Welcome to your morning classes!",
+      { prefix: "Today is ", highlight: cal.fechaEnCorto },
+      b.cuerpoEn || "",
+      esAuto
+    ));
+    hero.appendChild(crearParrafoBienvenida(
+      b.tituloEs || "¡Sean bienvenidos a sus clases matutinas!",
+      { prefix: "Hoy es ", highlight: cal.fechaEsCorto },
+      b.cuerpoEs || "",
+      esAuto
+    ));
 
     if (b.videoId) {
-      const vPlayer = crearReproductorVideoAula(b.videoId);
+      const vPlayer = crearReproductorVideoAula(b.videoId, { videoCrop: "16/9" });
       if (vPlayer) {
-        vPlayer.style.marginTop = ".85rem";
-        vPlayer.style.marginBottom = "0";
-        card.appendChild(vPlayer);
+        vPlayer.style.maxWidth = "680px";
+        vPlayer.style.marginTop = "1.5rem";
+        hero.appendChild(vPlayer);
       }
     }
-    wMount.appendChild(card);
+    wMount.appendChild(hero);
   }
 
-  // 2. Secciones
+  // 2. Secciones intercaladas minimalistas
   const sMount = document.getElementById("aula-sections-mount");
   if (sMount) {
     sMount.innerHTML = "";
     const secs = Array.isArray(cfg.secciones) ? cfg.secciones : [];
+    let mediaIndex = 0;
+
     secs.forEach((sec) => {
-      const card = document.createElement("div");
-      card.className = "aula-section-card";
+      const secEl = document.createElement("section");
+      secEl.className = "aula-editorial-section";
 
-      const title = document.createElement("h3");
-      title.className = "aula-sec-title";
-      title.textContent = sec.titulo || "Sección";
-      card.appendChild(title);
+      const tieneMedia = Boolean(sec.videoId || sec.imagenId);
+      const container = document.createElement("div");
 
-      const meta = document.createElement("div");
-      meta.className = "aula-sec-meta";
+      const contentCol = document.createElement("div");
+      contentCol.className = "aula-content-col";
+
+      if (sec.titulo) {
+        const kicker = document.createElement("h3");
+        kicker.className = "aula-ed-kicker";
+        kicker.textContent = sec.titulo;
+        contentCol.appendChild(kicker);
+      }
       if (sec.tema) {
-        const temaPill = document.createElement("span");
-        temaPill.className = "aula-tema-pill";
-        temaPill.textContent = sec.tema;
-        meta.appendChild(temaPill);
+        const tema = document.createElement("div");
+        tema.className = "aula-ed-tema";
+        tema.textContent = sec.tema;
+        contentCol.appendChild(tema);
       }
+
+      const divider = document.createElement("div");
+      divider.className = "aula-ed-divider";
+      contentCol.appendChild(divider);
+
       if (sec.semanaModo !== "ocultar") {
-        const wPill = document.createElement("span");
-        wPill.className = "aula-week-badge";
-        wPill.textContent = sec.semanaModo === "manual" && sec.semanaManual
+        const wDiv = document.createElement("div");
+        wDiv.className = "aula-ed-week";
+        wDiv.textContent = (sec.semanaModo === "manual" && sec.semanaManual)
           ? sec.semanaManual
-          : "Semana " + cal.semana;
-        meta.appendChild(wPill);
+          : ("Semana " + cal.semana);
+        contentCol.appendChild(wDiv);
       }
-      if (meta.childNodes.length) card.appendChild(meta);
 
       if (sec.descripcion) {
         const desc = document.createElement("div");
-        desc.className = "aula-sec-desc";
+        desc.className = "aula-ed-desc";
         desc.textContent = sec.descripcion;
-        card.appendChild(desc);
-      }
-
-      if (sec.videoId) {
-        const vPlayer = crearReproductorVideoAula(sec.videoId);
-        if (vPlayer) card.appendChild(vPlayer);
-      }
-
-      if (sec.imagenId) {
-        const imgWrap = document.createElement("div");
-        imgWrap.className = "aula-img-wrap";
-        const img = document.createElement("img");
-        img.src = resolverUrlDriveImagen(sec.imagenId);
-        img.alt = sec.titulo || "Recurso visual";
-        img.loading = "lazy";
-        imgWrap.appendChild(img);
-        card.appendChild(imgWrap);
+        contentCol.appendChild(desc);
       }
 
       const links = Array.isArray(sec.links) ? sec.links : [];
       if (links.length) {
         const lGrid = document.createElement("div");
         lGrid.className = "aula-links-grid";
-        links.forEach((lk) => {
-          lGrid.appendChild(crearTarjetaEnlaceAula(lk));
-        });
-        card.appendChild(lGrid);
+        links.forEach((lk) => lGrid.appendChild(crearTarjetaEnlaceAula(lk)));
+        contentCol.appendChild(lGrid);
       }
 
-      sMount.appendChild(card);
+      if (tieneMedia) {
+        const invertir = (mediaIndex % 2 === 1);
+        mediaIndex += 1;
+        container.className = "aula-split-grid" + (invertir ? " invert" : "");
+
+        const mediaCol = document.createElement("div");
+        mediaCol.className = "aula-media-col";
+
+        if (sec.videoId) {
+          const vPlayer = crearReproductorVideoAula(sec.videoId, sec);
+          if (vPlayer) mediaCol.appendChild(vPlayer);
+        } else if (sec.imagenId) {
+          const imgFrame = document.createElement("div");
+          imgFrame.className = "aula-media-frame";
+          const img = document.createElement("img");
+          img.src = resolverUrlDriveImagen(sec.imagenId);
+          img.alt = sec.titulo || "Aula Digital";
+          img.loading = "lazy";
+          imgFrame.appendChild(img);
+          mediaCol.appendChild(imgFrame);
+        }
+
+        container.appendChild(mediaCol);
+        container.appendChild(contentCol);
+      } else {
+        container.className = "aula-single-col";
+        container.appendChild(contentCol);
+      }
+
+      secEl.appendChild(container);
+      sMount.appendChild(secEl);
     });
   }
 
-  // 3. Pie de página del Aula
+  // 3. Cierre minimalista
   const fMount = document.getElementById("aula-footer-mount");
   if (fMount) {
     fMount.innerHTML = "";
     const f = cfg.footer || DEFAULT_AULA_CONFIG.footer;
-    const fCard = document.createElement("div");
-    fCard.className = "aula-footer-card";
+    const fWrap = document.createElement("div");
+    fWrap.className = "aula-footer-editorial";
 
     const fTitle = document.createElement("h3");
-    fTitle.style.cssText = "margin:0 0 .25rem;font-size:1rem;font-weight:900;";
+    fTitle.className = "aula-ed-tema";
+    fTitle.style.marginBottom = ".35rem";
     fTitle.textContent = f.titulo || "Bienvenido a tu Aula Digital";
     const fSub = document.createElement("div");
-    fSub.style.cssText = "font-size:.82rem;opacity:.8;margin-bottom:.75rem;";
+    fSub.className = "aula-ed-desc";
+    fSub.style.marginBottom = "0";
     fSub.textContent = f.subtitulo || "Grupo Cented Academy Pro Education";
-    fCard.appendChild(fTitle);
-    fCard.appendChild(fSub);
+    fWrap.appendChild(fTitle);
+    fWrap.appendChild(fSub);
 
     if (f.imagenId) {
-      const imgWrap = document.createElement("div");
-      imgWrap.className = "aula-img-wrap";
-      imgWrap.style.marginBottom = "0";
       const img = document.createElement("img");
       img.src = resolverUrlDriveImagen(f.imagenId);
       img.alt = "Aula Digital CENTED";
       img.loading = "lazy";
-      imgWrap.appendChild(img);
-      fCard.appendChild(imgWrap);
+      fWrap.appendChild(img);
     }
-    fMount.appendChild(fCard);
+    fMount.appendChild(fWrap);
   }
 }
 
@@ -1797,7 +1874,5 @@ async function cargarAulaDigitalPortal(forzar = false) {
       renderizarAulaDigitalPortal(json.config);
       if (forzar) mostrarToast("Aula Digital actualizada.", "success");
     }
-  } catch (_) {
-    // Si falla la red, mantiene el caché o el respaldo por defecto sin mostrar error bloqueante
-  }
+  } catch (_) {}
 }
