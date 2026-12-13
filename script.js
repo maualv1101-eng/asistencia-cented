@@ -1496,25 +1496,23 @@ function calcularCalendarioAulaSV() {
   } catch (_) {
     svDate = ahora;
   }
-  const day = svDate.getDay();
-  const lunes = new Date(svDate.getFullYear(), svDate.getMonth(), svDate.getDate());
-  if (day === 0) lunes.setDate(lunes.getDate() + 1);
-  else lunes.setDate(lunes.getDate() - (day - 1));
-  const martes = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + 1);
 
-  const tmp = new Date(Date.UTC(lunes.getFullYear(), lunes.getMonth(), lunes.getDate()));
+  const tmp = new Date(Date.UTC(svDate.getFullYear(), svDate.getMonth(), svDate.getDate()));
   const dayNum = tmp.getUTCDay() || 7;
   tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
   const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
   const semana = Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
 
+  const diasEs = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const diasEn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const mesesEs = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const mesesEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const horaStr = svDate.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
 
   return {
     semana,
-    fechaEsCorto: `lunes ${lunes.getDate()} y martes ${martes.getDate()} de ${mesesEs[martes.getMonth()]} del ${martes.getFullYear()}, Semana ${semana}`,
-    fechaEnCorto: `Monday, ${mesesEn[lunes.getMonth()]} ${lunes.getDate()}, and Tuesday, ${mesesEn[martes.getMonth()]} ${martes.getDate()}, ${martes.getFullYear()}, Week ${semana}`
+    fechaEsCorto: `${diasEs[svDate.getDay()]} ${svDate.getDate()} de ${mesesEs[svDate.getMonth()]} del ${svDate.getFullYear()} (${horaStr}), Semana ${semana}`,
+    fechaEnCorto: `${diasEn[svDate.getDay()]}, ${mesesEn[svDate.getMonth()]} ${svDate.getDate()}, ${svDate.getFullYear()} (${horaStr}), Week ${semana}`
   };
 }
 
@@ -1553,10 +1551,10 @@ function crearReproductorVideoAula(val, secOpts = {}) {
   const driveId = extraerDriveIdAula(s);
   const fuentes = driveId
     ? [
-        `https://drive.usercontent.google.com/download?id=${encodeURIComponent(driveId)}&export=download&confirm=t`,
-        `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}`
+        `https://drive.google.com/uc?export=download&confirm=t&id=${encodeURIComponent(driveId)}`,
+        `https://drive.usercontent.google.com/download?id=${encodeURIComponent(driveId)}&export=download&confirm=t`
       ]
-    : (/^https?:\/\//i.test(s) ? [s] : []);
+    : ((/^https?:\/\//i.test(s) || /\.(mp4|webm|mov)(\?.*)?$/i.test(s)) ? [s] : []);
   if (!fuentes.length) return null;
 
   let intento = 0;
@@ -1851,9 +1849,33 @@ function renderizarAulaDigitalPortal(config) {
     }
     fMount.appendChild(fWrap);
   }
+
+  observarAnimacionesScrollAula();
+}
+
+function observarAnimacionesScrollAula() {
+  const targets = document.querySelectorAll(".aula-editorial-section, .aula-footer-editorial");
+  if (!targets.length) return;
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+  targets.forEach((el, i) => {
+    if (i === 0) el.classList.add("is-visible");
+    else obs.observe(el);
+  });
 }
 
 async function cargarAulaDigitalPortal(forzar = false) {
+  const badge = document.getElementById("aula-sync-badge");
   let inicial = DEFAULT_AULA_CONFIG;
   try {
     const cached = localStorage.getItem(AULA_CACHE_KEY);
@@ -1863,16 +1885,32 @@ async function cargarAulaDigitalPortal(forzar = false) {
     }
   } catch (_) {}
   renderizarAulaDigitalPortal(inicial);
+  if (badge) badge.textContent = "⏳ Sincronizando...";
 
   try {
-    const url = EVA_DOC_AULA_URL + "?action=obtener_aula_digital" + (forzar ? "&_t=" + Date.now() : "");
-    const resp = await fetch(url, { method: "GET", cache: "no-store" });
-    if (!resp.ok) return;
-    const json = await resp.json();
+    const url = EVA_DOC_AULA_URL + "?action=obtener_aula_digital&_t=" + Date.now();
+    const resp = await fetch(url, { method: "GET", cache: "no-store", redirect: "follow" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const rawText = await resp.text();
+    let json;
+    try {
+      json = JSON.parse(rawText);
+    } catch (_) {
+      if (badge) badge.textContent = "⚠️ Falta nueva implementación en EVA-DOC";
+      if (forzar) mostrarToast("EVA-DOC aún responde con la versión anterior. Publica una Nueva versión en Apps Script.", "error");
+      return;
+    }
     if (json && json.ok && json.config) {
       try { localStorage.setItem(AULA_CACHE_KEY, JSON.stringify(json.config)); } catch (_) {}
       renderizarAulaDigitalPortal(json.config);
-      if (forzar) mostrarToast("Aula Digital actualizada.", "success");
+      if (badge) {
+        const h = new Date().toLocaleTimeString("es-SV", { hour: "2-digit", minute: "2-digit" });
+        badge.textContent = "✓ Sincronizado (" + h + ")";
+      }
+      if (forzar) mostrarToast("Aula Digital sincronizada con EVA-DOC.", "success");
     }
-  } catch (_) {}
+  } catch (err) {
+    if (badge) badge.textContent = "⚠️ Modo local";
+    if (forzar) mostrarToast("No se pudo conectar con EVA-DOC (" + (err?.message || "red") + ").", "error");
+  }
 }
