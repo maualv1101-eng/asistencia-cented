@@ -1892,13 +1892,57 @@ function observarAnimacionesScrollAula() {
 
 let aulaFetchEnCurso = false;
 
+function cargarAulaPorJSONP(baseUrl) {
+  return new Promise((resolve, reject) => {
+    const cbName = "__centedAulaCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const script = document.createElement("script");
+    let terminado = false;
+    const timer = setTimeout(() => {
+      if (terminado) return;
+      terminado = true;
+      limpiar();
+      reject(new Error("Tiempo de espera JSONP agotado"));
+    }, 9000);
+
+    function limpiar() {
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[cbName] = (json) => {
+      if (terminado) return;
+      terminado = true;
+      limpiar();
+      if (json && json.ok && json.config) resolve(json.config);
+      else reject(new Error("JSONP sin configuración"));
+    };
+
+    script.onerror = () => {
+      if (terminado) return;
+      terminado = true;
+      limpiar();
+      reject(new Error("Error cargando JSONP"));
+    };
+
+    const sep = baseUrl.includes("?") ? "&" : "?";
+    script.src = baseUrl + sep + "action=obtener_aula_digital&callback=" + encodeURIComponent(cbName) + "&_t=" + Date.now();
+    document.head.appendChild(script);
+  });
+}
+
 async function intentarLeerAulaDesdeUrl(baseUrl) {
   const url = baseUrl + (baseUrl.includes("?") ? "&" : "?") + "action=obtener_aula_digital&_t=" + Date.now();
-  const resp = await fetch(url, { method: "GET", redirect: "follow" });
-  if (!resp.ok) throw new Error("HTTP " + resp.status);
-  const rawText = await resp.text();
-  const json = JSON.parse(rawText);
-  if (json && json.ok && json.config) return json.config;
+  try {
+    const resp = await fetch(url, { method: "GET", redirect: "follow" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const rawText = await resp.text();
+    const json = JSON.parse(rawText);
+    if (json && json.ok && json.config) return json.config;
+  } catch (_) {
+    // Respaldo JSONP para evitar bloqueos CORS/redirect en navegadores estrictos
+    return await cargarAulaPorJSONP(baseUrl);
+  }
   throw new Error("Respuesta sin configuración de Aula");
 }
 
@@ -1955,3 +1999,157 @@ async function cargarAulaDigitalPortal(forzar = false) {
     aulaFetchEnCurso = false;
   }
 }
+
+
+// ── SECCIÓN FIJA PRIVADA: ADMINISTRACIÓN (2FA GMAIL, BACKEND-ONLY) ──
+
+let adminTempPwdEnMemoria = "";
+
+function mostrarErrorAdminModal(msg) {
+  const box = document.getElementById("aula-admin-error");
+  if (!box) return;
+  if (!msg) {
+    box.style.display = "none";
+    box.textContent = "";
+    return;
+  }
+  box.className = "alert-box error";
+  box.textContent = msg;
+  box.style.display = "block";
+}
+
+function abrirModalAdminAula() {
+  const overlay = document.getElementById("aula-admin-overlay");
+  if (!overlay) return;
+  mostrarErrorAdminModal("");
+  overlay.classList.add("activo");
+  document.getElementById("aula-admin-pwd")?.focus();
+}
+
+function cerrarModalAdminAula() {
+  document.getElementById("aula-admin-overlay")?.classList.remove("activo");
+}
+
+function bloquearSesionAdminAula() {
+  adminTempPwdEnMemoria = "";
+  const pwdEl = document.getElementById("aula-admin-pwd");
+  const otpEl = document.getElementById("aula-admin-otp");
+  if (pwdEl) pwdEl.value = "";
+  if (otpEl) otpEl.value = "";
+  document.getElementById("aula-admin-unlocked-title").textContent = "";
+  document.getElementById("aula-admin-unlocked-body").innerHTML = "";
+  document.getElementById("aula-admin-step1").style.display = "block";
+  document.getElementById("aula-admin-step2").style.display = "none";
+  document.getElementById("aula-admin-step3").style.display = "none";
+  mostrarErrorAdminModal("");
+}
+
+function renderizarTextoPlanoConLinks(container, texto) {
+  container.innerHTML = "";
+  const raw = String(texto || "");
+  const regex = /(https?:\/\/[^\s<>"']+)/gi;
+  let lastIdx = 0;
+  let match;
+  while ((match = regex.exec(raw)) !== null) {
+    if (match.index > lastIdx) {
+      container.appendChild(document.createTextNode(raw.slice(lastIdx, match.index)));
+    }
+    const urlStr = match[1];
+    const a = document.createElement("a");
+    a.href = urlStr;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = urlStr;
+    container.appendChild(a);
+    lastIdx = regex.lastIndex;
+  }
+  if (lastIdx < raw.length) {
+    container.appendChild(document.createTextNode(raw.slice(lastIdx)));
+  }
+}
+
+async function postAdminBackendAula(paramsObj) {
+  const body = new URLSearchParams(paramsObj);
+  const resp = await fetch(EVA_DOC_AULA_URL, {
+    method: "POST",
+    body,
+    redirect: "follow"
+  });
+  if (!resp.ok) throw new Error("HTTP " + resp.status);
+  const txt = await resp.text();
+  return JSON.parse(txt);
+}
+
+async function solicitarCodigoAdminPortal() {
+  const pwd = (document.getElementById("aula-admin-pwd")?.value || "").trim();
+  const btn = document.getElementById("btn-aula-admin-send-otp");
+  mostrarErrorAdminModal("");
+  if (!pwd) {
+    mostrarErrorAdminModal("Ingresa la contraseña de administrador.");
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Verificando y enviando código..."; }
+  try {
+    const res = await postAdminBackendAula({ action: "admin_solicitar_codigo", pwd });
+    if (!res || !res.ok) {
+      mostrarErrorAdminModal(res?.msg || "Contraseña incorrecta.");
+      return;
+    }
+    adminTempPwdEnMemoria = pwd;
+    document.getElementById("aula-admin-otp-msg").textContent = res.msg || "Código enviado a tu Gmail.";
+    document.getElementById("aula-admin-step1").style.display = "none";
+    document.getElementById("aula-admin-step2").style.display = "block";
+    document.getElementById("aula-admin-otp")?.focus();
+  } catch (err) {
+    mostrarErrorAdminModal("Error de conexión con EVA-DOC. Verifica que esté publicado para 'Cualquier usuario'.");
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "📩 Solicitar código dinámico al Gmail"; }
+  }
+}
+
+async function verificarCodigoAdminPortal() {
+  const codigo = (document.getElementById("aula-admin-otp")?.value || "").trim();
+  const btn = document.getElementById("btn-aula-admin-verify-otp");
+  mostrarErrorAdminModal("");
+  if (!/^\d{6}$/.test(codigo)) {
+    mostrarErrorAdminModal("Ingresa el código numérico de 6 dígitos enviado a tu Gmail.");
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Validando código..."; }
+  try {
+    const res = await postAdminBackendAula({
+      action: "admin_verificar_codigo",
+      pwd: adminTempPwdEnMemoria,
+      codigo
+    });
+    if (!res || !res.ok || !res.admin) {
+      mostrarErrorAdminModal(res?.msg || "Código inválido o expirado.");
+      return;
+    }
+    adminTempPwdEnMemoria = "";
+    document.getElementById("aula-admin-pwd").value = "";
+    document.getElementById("aula-admin-otp").value = "";
+    document.getElementById("aula-admin-step2").style.display = "none";
+    document.getElementById("aula-admin-step3").style.display = "block";
+    document.getElementById("aula-admin-unlocked-title").textContent = res.admin.titulo || "Administración";
+    renderizarTextoPlanoConLinks(document.getElementById("aula-admin-unlocked-body"), res.admin.descripcion || "");
+    document.getElementById("aula-admin-unlocked-date").textContent = res.admin.updatedAt ? ("Actualizado: " + res.admin.updatedAt) : "";
+  } catch (err) {
+    mostrarErrorAdminModal("No se pudo validar el código con el servidor.");
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "🔓 Verificar y Desbloquear"; }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("btn-aula-admin-open")?.addEventListener("click", abrirModalAdminAula);
+  document.getElementById("btn-aula-admin-close")?.addEventListener("click", cerrarModalAdminAula);
+  document.getElementById("btn-aula-admin-lock")?.addEventListener("click", bloquearSesionAdminAula);
+  document.getElementById("btn-aula-admin-send-otp")?.addEventListener("click", solicitarCodigoAdminPortal);
+  document.getElementById("btn-aula-admin-verify-otp")?.addEventListener("click", verificarCodigoAdminPortal);
+  document.getElementById("btn-aula-admin-resend")?.addEventListener("click", () => {
+    document.getElementById("aula-admin-step2").style.display = "none";
+    document.getElementById("aula-admin-step1").style.display = "block";
+    mostrarErrorAdminModal("");
+  });
+});
