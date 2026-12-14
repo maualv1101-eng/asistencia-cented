@@ -448,9 +448,6 @@
       .toast-card.info { border-color:var(--accent); box-shadow:4px 4px 0 var(--accent); }
       .toast-card.warning { border-color:var(--warn); box-shadow:4px 4px 0 var(--warn); }
 
-      /* ── IFRAME AULA ─────────────────────────────── */
-      .aula-iframe-container { width:100%; height:80vh; overflow:hidden; border-radius:8px; }
-      .aula-iframe-container iframe { width:100%; height:100%; border:none; }
 
       /* ── HONEYPOT ────────────────────────────────── */
       .hp-field { position:absolute!important; left:-9999px!important; top:-9999px!important; width:1px!important; height:1px!important; overflow:hidden!important; opacity:0!important; pointer-events:none!important; }
@@ -507,7 +504,6 @@
         .form-actions.row-layout { flex-direction:column; }
         .toast-container { left:10px; right:10px; max-width:none; }
         .mobile-zoom-warning { display:flex; }
-        .aula-iframe-container { height:50vh; }
         .stats-counter-grid { gap:.8rem; }
         .aviso-card { max-width:100%; border-radius:calc(var(--br) - 2px); box-shadow:6px 6px 0 var(--fg); }
         .aviso-titulo { font-size:1.1rem; }
@@ -584,15 +580,46 @@
     
       /* ── TRANSICIÓN TIPO APPLE (EXPANSIÓN A PANTALLA COMPLETA) Y ESTÉTICA WIX MINIMALISTA ── */
       body {
-        transition: padding 3.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 1.2s ease;
+        transition: padding 5.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 1.4s ease;
       }
       .app-container {
-        transition: max-width 3.4s cubic-bezier(0.22, 1, 0.36, 1),
-                    width 3.4s cubic-bezier(0.22, 1, 0.36, 1),
-                    padding 3.2s cubic-bezier(0.22, 1, 0.36, 1),
-                    border-radius 3.1s ease,
-                    box-shadow 3.1s ease,
-                    background-color 1.2s ease;
+        transition: max-width 5.4s cubic-bezier(0.22, 1, 0.36, 1),
+                    width 5.4s cubic-bezier(0.22, 1, 0.36, 1),
+                    padding 5.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    border-radius 5.1s ease,
+                    box-shadow 5.1s ease,
+                    background-color 1.4s ease;
+      }
+      body.aula-fullscreen::before,
+      body.aula-fullscreen::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        width: clamp(48px, 14vw, 220px);
+        pointer-events: none;
+        z-index: 40;
+        animation: aulaSideGradientFade 5.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      body.aula-fullscreen::before {
+        left: 0;
+        background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.85) 38%, rgba(255, 255, 255, 0) 100%);
+      }
+      body.aula-fullscreen::after {
+        right: 0;
+        background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0.85) 38%, rgba(255, 255, 255, 0) 100%);
+      }
+      html[data-theme="dark"] body.aula-fullscreen::before {
+        background: linear-gradient(to right, #14151a 0%, rgba(20, 21, 26, 0.85) 38%, rgba(20, 21, 26, 0) 100%);
+      }
+      html[data-theme="dark"] body.aula-fullscreen::after {
+        background: linear-gradient(to left, #14151a 0%, rgba(20, 21, 26, 0.85) 38%, rgba(20, 21, 26, 0) 100%);
+      }
+      @keyframes aulaSideGradientFade {
+        0% { opacity: 0; }
+        18% { opacity: 1; }
+        78% { opacity: 0.9; }
+        100% { opacity: 0; }
       }
       body.aula-fullscreen {
         padding: 0 !important;
@@ -628,7 +655,7 @@
       }
 
       #view-aula-digital.active {
-        animation: aulaExpandIn 3.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: aulaExpandIn 5.1s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
       .aula-shell {
         width: 100%;
@@ -1087,6 +1114,11 @@
             <span class="btn-text">Caja del Misterio</span>
             <span class="btn-arrow">→</span>
           </button>
+          <a href="https://maualvarado1101.wixsite.com/cented" target="_blank" rel="noopener noreferrer" class="btn-retro" id="btn-menu-conocenos">
+            <span class="btn-num">05</span>
+            <span class="btn-text">Conócenos</span>
+            <span class="btn-arrow">↗</span>
+          </a>
         </div>
 
         <!-- ── COMUNIDAD Y GRUPOS OFICIALES (WHATSAPP & PLAYLIST) ── -->
@@ -1116,12 +1148,6 @@
           </a>
         </div>
 
-        <div class="aula-iframe-container" style="margin-top:1.5rem;">
-          <iframe src="https://maualvarado1101.wixsite.com/my-site-1"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-downloads"
-            loading="lazy" title="Aula Digital Grupo Cented Academy Pro Education">
-          </iframe>
-        </div>
         <p style="font-size:.8rem;opacity:.45;margin-top:1.2rem;text-align:center;">
           © 2027 Tec. Mauricio Alvarado · Depto. Sistemas Informáticos · Grupo Cented Academy Pro Education
         </p>
