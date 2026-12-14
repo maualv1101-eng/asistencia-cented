@@ -900,6 +900,66 @@
       .aula-topbar-logos img:hover { transform: scale(1.12); }
       html[data-theme="dark"] .aula-topbar-logos { background: #1e293b; border-color: #334155; }
 
+    
+      /* ── SECCIÓN FIJA AL FONDO: ADMINISTRACIÓN (2FA GMAIL) ── */
+      .aula-admin-dock {
+        max-width: 1040px;
+        margin: 3rem auto 0;
+        padding-top: 1.5rem;
+        border-top: 1px dashed #cbd5e1;
+        text-align: center;
+      }
+      html[data-theme="dark"] .aula-admin-dock { border-top-color: #334155; }
+      .aula-admin-trigger {
+        display: inline-flex; align-items: center; gap: .45rem;
+        padding: .55rem 1.15rem; border-radius: 999px;
+        border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+        font-weight: 700; font-size: .82rem; cursor: pointer;
+        transition: all .2s ease;
+      }
+      .aula-admin-trigger:hover {
+        border-color: #0f172a; color: #0f172a; background: #ffffff;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      }
+      html[data-theme="dark"] .aula-admin-trigger {
+        background: #1e293b; color: #cbd5e1; border-color: #475569;
+      }
+      .aula-admin-overlay {
+        position: fixed; inset: 0; z-index: 10050;
+        background: rgba(15, 23, 42, 0.58);
+        backdrop-filter: blur(5px);
+        display: none; align-items: center; justify-content: center;
+        padding: 1rem;
+      }
+      .aula-admin-overlay.activo { display: flex; }
+      .aula-admin-modal {
+        width: 100%; max-width: 540px;
+        background: #ffffff; color: #0f172a;
+        border: 2px solid #0f172a; border-radius: 16px;
+        box-shadow: 8px 8px 0 #0f172a;
+        padding: 1.4rem;
+        max-height: 88vh; overflow-y: auto;
+        text-align: left;
+      }
+      html[data-theme="dark"] .aula-admin-modal {
+        background: #1d1e24; color: #f8fafc; border-color: #94a3b8; box-shadow: 8px 8px 0 #94a3b8;
+      }
+      .aula-admin-content-box {
+        margin-top: .85rem; padding: 1rem;
+        border: 1.5px solid #cbd5e1; border-radius: 10px;
+        background: #f8fafc; white-space: pre-wrap;
+        word-break: break-word; overflow-wrap: anywhere;
+        font-size: .9rem; line-height: 1.6;
+      }
+      html[data-theme="dark"] .aula-admin-content-box {
+        background: #111318; border-color: #334155;
+      }
+      .aula-admin-content-box a {
+        color: #2563eb; font-weight: 700; text-decoration: underline;
+        word-break: break-all;
+      }
+      html[data-theme="dark"] .aula-admin-content-box a { color: #60a5fa; }
+
     </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1282,6 +1342,9 @@
           <div id="aula-welcome-mount"></div>
           <div id="aula-sections-mount"></div>
           <div id="aula-footer-mount"></div>
+          <div class="aula-admin-dock">
+            <button type="button" class="aula-admin-trigger" id="btn-aula-admin-open">🔐 Administración</button>
+          </div>
         </div>
       </section>
 
@@ -1304,5 +1367,42 @@
         </div>
       </div>
     </div>
+  
+    <!-- ── MODAL PRIVADO: ADMINISTRACIÓN (2FA GMAIL, BACKEND-ONLY) ── -->
+    <div id="aula-admin-overlay" class="aula-admin-overlay" role="dialog" aria-modal="true" aria-labelledby="aula-admin-modal-title">
+      <div class="aula-admin-modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.75rem;">
+          <h3 id="aula-admin-modal-title" style="margin:0;font-size:1.05rem;font-weight:900;">🔐 Administración</h3>
+          <button type="button" id="btn-aula-admin-close" class="btn-secondary" style="padding:.35rem .7rem;font-size:.8rem;">✖ Cerrar</button>
+        </div>
+
+        <div id="aula-admin-step1">
+          <p style="font-size:.86rem;opacity:.85;margin:0 0 .75rem;">Ingresa la contraseña de administrador. Se enviará un código dinámico de 6 dígitos a tu Gmail para confirmar el acceso.</p>
+          <input type="password" id="aula-admin-pwd" autocomplete="off" placeholder="Contraseña de administrador" style="width:100%;margin-bottom:.75rem;">
+          <button type="button" id="btn-aula-admin-send-otp" class="btn-primary" style="width:100%;">📩 Solicitar código dinámico al Gmail</button>
+        </div>
+
+        <div id="aula-admin-step2" style="display:none;">
+          <p id="aula-admin-otp-msg" style="font-size:.86rem;opacity:.9;margin:0 0 .75rem;"></p>
+          <input type="text" id="aula-admin-otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Código de 6 dígitos" style="width:100%;margin-bottom:.75rem;text-align:center;font-size:1.15rem;letter-spacing:.25em;font-weight:800;">
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button type="button" id="btn-aula-admin-verify-otp" class="btn-primary" style="flex:1;">🔓 Verificar y Desbloquear</button>
+            <button type="button" id="btn-aula-admin-resend" class="btn-secondary" style="padding:.6rem .9rem;">🔄 Nuevo código</button>
+          </div>
+        </div>
+
+        <div id="aula-admin-step3" style="display:none;">
+          <div style="font-weight:900;font-size:1rem;" id="aula-admin-unlocked-title"></div>
+          <div class="aula-admin-content-box" id="aula-admin-unlocked-body"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.85rem;gap:.5rem;flex-wrap:wrap;">
+            <span id="aula-admin-unlocked-date" style="font-size:.75rem;opacity:.7;"></span>
+            <button type="button" id="btn-aula-admin-lock" class="btn-secondary" style="padding:.45rem .85rem;font-size:.82rem;">🔒 Bloquear sesión</button>
+          </div>
+        </div>
+
+        <div id="aula-admin-error" class="alert-box" style="display:none;margin-top:.75rem;"></div>
+      </div>
+    </div>
+
   </body>
 </html>
