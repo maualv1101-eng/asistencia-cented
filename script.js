@@ -1347,7 +1347,7 @@ window.addEventListener("load", inicializarGoogleAutoFill);
 
 // ── AULA DIGITAL INTEGRADA (ESTILO WIX MINIMALISTA + INTERCALADO + VIDEO AUTO-CROP) ──
 
-const EVA_DOC_AULA_URL = "https://script.google.com/macros/s/AKfycbx6vXBdabD5pZdPfBIm4QjzBlj6RuXqehlc2OXc7uRiDPph3CIc4jrXFPMuiH6-jXd3/exec";
+const EVA_DOC_AULA_URL = "https://script.google.com/macros/s/AKfycby0tjNS5kdTPc3M2XMGPA0TJgCn-1vWOlU0zm-GS5ajavrZkZxEAMFQQrFebeHz6KuP/exec";
 const AULA_CACHE_KEY = "cented_aula_digital_cache_v2";
 
 const DEFAULT_AULA_CONFIG = {
@@ -1487,7 +1487,14 @@ const DEFAULT_AULA_CONFIG = {
   }
 };
 
-function calcularCalendarioAulaSV() {
+function calcularCalendarioAulaSV(serverDate) {
+  if (serverDate && serverDate.fechaEs && serverDate.fechaEn && serverDate.semana) {
+    return {
+      semana: serverDate.semana,
+      fechaEsCorto: serverDate.fechaEs,
+      fechaEnCorto: serverDate.fechaEn
+    };
+  }
   const ahora = new Date();
   let svDate;
   try {
@@ -1507,12 +1514,11 @@ function calcularCalendarioAulaSV() {
   const diasEn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const mesesEs = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const mesesEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const horaStr = svDate.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
 
   return {
     semana,
-    fechaEsCorto: `${diasEs[svDate.getDay()]} ${svDate.getDate()} de ${mesesEs[svDate.getMonth()]} del ${svDate.getFullYear()} (${horaStr}), Semana ${semana}`,
-    fechaEnCorto: `${diasEn[svDate.getDay()]}, ${mesesEn[svDate.getMonth()]} ${svDate.getDate()}, ${svDate.getFullYear()} (${horaStr}), Week ${semana}`
+    fechaEsCorto: `${diasEs[svDate.getDay()]} ${svDate.getDate()} de ${mesesEs[svDate.getMonth()]} del ${svDate.getFullYear()}, Semana ${semana}`,
+    fechaEnCorto: `${diasEn[svDate.getDay()]}, ${mesesEn[svDate.getMonth()]} ${svDate.getDate()}, ${svDate.getFullYear()}, Week ${semana}`
   };
 }
 
@@ -1615,7 +1621,9 @@ function crearReproductorVideoAula(val, secOpts = {}) {
   return wrap;
 }
 
-function crearTarjetaEnlaceAula(lk) {
+const ICONO_TUERCA_DRIVE_URL = "https://drive.google.com/thumbnail?id=1XA0wahfTlDsOXCW0ZffXtrQovX_nppv8&sz=w128";
+
+function crearTarjetaEnlaceAula(lk, globalAutoLogo = true) {
   const urlRaw = String(lk.url || "").trim();
   const esValida = /^https?:\/\//i.test(urlRaw);
   const a = document.createElement("a");
@@ -1633,16 +1641,32 @@ function crearTarjetaEnlaceAula(lk) {
 
   const iconBox = document.createElement("div");
   iconBox.className = "aula-preview-icon";
-  if (lk.preview !== false && host) {
-    const fav = document.createElement("img");
-    fav.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=64";
-    fav.alt = "";
-    fav.loading = "lazy";
-    fav.addEventListener("error", () => { iconBox.textContent = lk.icono || "🔗"; });
-    iconBox.appendChild(fav);
-  } else {
-    iconBox.textContent = lk.icono || "🔗";
+  const usarAutoLogo = (globalAutoLogo !== false) && (lk.autoLogo !== false);
+
+  const candidatos = [];
+  if (usarAutoLogo) {
+    if (lk.logoUrl && /^https?:\/\//i.test(lk.logoUrl)) candidatos.push(lk.logoUrl);
+    if (host) {
+      candidatos.push("https://www.google.com/s2/favicons?domain=" + encodeURIComponent(host) + "&sz=128");
+      candidatos.push("https://icons.duckduckgo.com/ip3/" + encodeURIComponent(host) + ".ico");
+    }
   }
+  candidatos.push(ICONO_TUERCA_DRIVE_URL);
+
+  const imgLogo = document.createElement("img");
+  let cIdx = 0;
+  imgLogo.src = candidatos[0];
+  imgLogo.alt = lk.titulo || "Enlace";
+  imgLogo.loading = "lazy";
+  imgLogo.addEventListener("error", () => {
+    cIdx += 1;
+    if (cIdx < candidatos.length) {
+      imgLogo.src = candidatos[cIdx];
+    } else {
+      iconBox.textContent = "⚙️";
+    }
+  });
+  iconBox.appendChild(imgLogo);
 
   const body = document.createElement("div");
   body.className = "aula-preview-body";
@@ -1691,9 +1715,12 @@ function crearParrafoBienvenida(titulo, textoFecha, cuerpo, esAuto) {
   return wrap;
 }
 
-function renderizarAulaDigitalPortal(config) {
+let ultimaServerDateAula = null;
+
+function renderizarAulaDigitalPortal(config, serverDate) {
   const cfg = config || DEFAULT_AULA_CONFIG;
-  const cal = calcularCalendarioAulaSV();
+  if (serverDate) ultimaServerDateAula = serverDate;
+  const cal = calcularCalendarioAulaSV(ultimaServerDateAula);
 
   // 1. Bienvenida centrada minimalista
   const wMount = document.getElementById("aula-welcome-mount");
@@ -1799,7 +1826,7 @@ function renderizarAulaDigitalPortal(config) {
       if (links.length) {
         const lGrid = document.createElement("div");
         lGrid.className = "aula-links-grid";
-        links.forEach((lk) => lGrid.appendChild(crearTarjetaEnlaceAula(lk)));
+        links.forEach((lk) => lGrid.appendChild(crearTarjetaEnlaceAula(lk, cfg.autoLogoUrl !== false)));
         contentCol.appendChild(lGrid);
       }
 
@@ -1914,7 +1941,7 @@ function cargarAulaPorJSONP(baseUrl) {
       if (terminado) return;
       terminado = true;
       limpiar();
-      if (json && json.ok && json.config) resolve(json.config);
+      if (json && json.ok && json.config) resolve({ config: json.config, serverDate: json.serverDate || null });
       else reject(new Error("JSONP sin configuración"));
     };
 
@@ -1938,7 +1965,7 @@ async function intentarLeerAulaDesdeUrl(baseUrl) {
     if (!resp.ok) throw new Error("HTTP " + resp.status);
     const rawText = await resp.text();
     const json = JSON.parse(rawText);
-    if (json && json.ok && json.config) return json.config;
+    if (json && json.ok && json.config) return { config: json.config, serverDate: json.serverDate || null };
   } catch (_) {
     // Respaldo JSONP para evitar bloqueos CORS/redirect en navegadores estrictos
     return await cargarAulaPorJSONP(baseUrl);
@@ -1979,9 +2006,9 @@ async function cargarAulaDigitalPortal(forzar = false) {
       }
     }
 
-    if (configRemota) {
-      try { localStorage.setItem(AULA_CACHE_KEY, JSON.stringify(configRemota)); } catch (_) {}
-      renderizarAulaDigitalPortal(configRemota);
+    if (configRemota && configRemota.config) {
+      try { localStorage.setItem(AULA_CACHE_KEY, JSON.stringify(configRemota.config)); } catch (_) {}
+      renderizarAulaDigitalPortal(configRemota.config, configRemota.serverDate || null);
       if (badge) {
         const h = new Date().toLocaleTimeString("es-SV", { hour: "2-digit", minute: "2-digit" });
         badge.textContent = "✓ Sincronizado (" + h + ")";
