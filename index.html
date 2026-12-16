@@ -13,8 +13,8 @@
       font-src https://fonts.gstatic.com;
       connect-src https://script.google.com https://script.googleusercontent.com https://accounts.google.com;
       frame-src https://accounts.google.com https://maualvarado1101.wixsite.com https://www.google.com https://drive.google.com https://www.youtube.com https://www.dropbox.com https://mega.nz https://www.mediafire.com;
-      img-src 'self' https://grupocented.fyi https://lh3.googleusercontent.com https://drive.google.com https://www.dropbox.com https://dl.dropboxusercontent.com https://mega.nz https://www.mediafire.com data: blob:;
-      media-src blob: https://lh3.googleusercontent.com https://drive.google.com https://www.dropbox.com https://dl.dropboxusercontent.com https://mega.nz https://www.mediafire.com;
+      img-src 'self' https: data: blob:;
+      media-src 'self' https: blob:;
       worker-src blob:;
     " />
     <title>Grupo CENTED ACADEMY PRO EDUCATION | AULA DIGITAL — SISTEMAS INFORMÁTICOS</title>
@@ -623,8 +623,9 @@
       }
       body.aula-fullscreen {
         padding: 0 !important;
-        background: #ffffff !important;
-        background-image: none !important;
+        background: radial-gradient(circle at 12% 10%, rgba(234, 126, 75, 0.06) 0%, transparent 42%),
+                    radial-gradient(circle at 88% 22%, rgba(43, 70, 255, 0.05) 0%, transparent 45%),
+                    linear-gradient(180deg, #ffffff 0%, #fcfcfd 55%, #f8fafc 100%) !important;
       }
       body.aula-fullscreen .app-container {
         max-width: 100% !important;
@@ -633,8 +634,8 @@
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
-        background: #ffffff !important;
-        padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 5vw, 4.5rem) 4rem !important;
+        background: transparent !important;
+        padding: clamp(1rem, 2.8vw, 2.5rem) clamp(1rem, 4vw, 4rem) 4rem !important;
       }
       body.aula-fullscreen .main-header {
         display: none !important;
@@ -659,7 +660,7 @@
       }
       .aula-shell {
         width: 100%;
-        max-width: 1200px;
+        max-width: min(96vw, 1680px);
         margin: 0 auto;
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         color: #1e293b;
@@ -689,7 +690,8 @@
 
       /* Cabecera centrada estilo Wix */
       .aula-hero-centered {
-        max-width: 820px;
+        width: 100%;
+        max-width: min(94vw, 1080px);
         margin: 0 auto 3.5rem;
         text-align: center;
         padding: 0.5rem 0 2rem;
@@ -715,7 +717,7 @@
       }
       .aula-welcome-copy {
         font-family: 'Zilla Slab', Georgia, serif;
-        font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+        font-size: clamp(1.22rem, 2.25vw, 1.52rem);
         line-height: 1.72;
         color: #1f2937;
         white-space: pre-line;
@@ -732,13 +734,17 @@
       /* Secciones editoriales minimalistas intercaladas (Sin bloques cuadrados) */
       .aula-editorial-section {
         padding: clamp(2rem, 4vw, 3.5rem) 0;
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid rgba(226, 232, 240, 0.7);
         opacity: 0;
-        transform: translateY(28px);
-        transition: opacity .85s cubic-bezier(0.22, 1, 0.36, 1), transform .85s cubic-bezier(0.22, 1, 0.36, 1);
+        filter: blur(4px);
+        transform: translateY(26px);
+        transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 1s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .aula-editorial-section.is-visible {
         opacity: 1;
+        filter: blur(0);
         transform: translateY(0);
       }
       html[data-theme="dark"] .aula-editorial-section { border-top-color: #272935; }
@@ -758,14 +764,15 @@
       }
 
       .aula-single-col {
-        max-width: 1020px;
+        width: 100%;
+        max-width: min(94vw, 1380px);
         margin: 0 auto;
       }
 
       /* Video mudo en bucle con sombra suave, sin marcos negros ni controles */
       .aula-media-frame {
         width: 100%;
-        max-width: 460px;
+        max-width: min(100%, 560px);
         margin: 0 auto;
         border-radius: 8px;
         overflow: hidden;
@@ -834,42 +841,57 @@
       }
       html[data-theme="dark"] .aula-ed-desc { color: #cbd5e1; }
 
-      /* Botones con previsualización (Rescatados y suavizados) */
+      /* Botones minimalistas sin recuadro (sombra solo en hover + vibración suave cada 3s) */
+      @keyframes aulaBtnGentleVibe {
+        0%, 82%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+        86% { transform: translate3d(-1.5px, -0.5px, 0) rotate(-0.4deg); }
+        90% { transform: translate3d(1.5px, 0.5px, 0) rotate(0.4deg); }
+        94% { transform: translate3d(-1px, 0, 0) rotate(-0.25deg); }
+        97% { transform: translate3d(1px, 0, 0) rotate(0.2deg); }
+      }
       .aula-links-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: .85rem;
+        grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+        gap: 1rem 1.35rem;
       }
       .aula-preview-card {
-        display: flex; align-items: center; gap: .75rem;
-        padding: .8rem .95rem;
-        border: 2px solid #0f172a; border-radius: 12px;
-        background: #ffffff; color: #0f172a;
+        display: flex; align-items: center; gap: .85rem;
+        padding: .75rem 1rem;
+        border: none; border-radius: 14px;
+        background: transparent; color: #0f172a;
         text-decoration: none;
-        box-shadow: 3px 3px 0 #0f172a;
-        transition: transform .2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .2s ease, background .2s ease;
+        box-shadow: none;
+        animation: aulaBtnGentleVibe 3s ease-in-out infinite;
+        transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow .28s ease,
+                    background .25s ease;
       }
       .aula-preview-card:hover {
-        transform: translate(-2px, -3px);
-        box-shadow: 5px 6px 0 #0f172a;
-        background: #fffaf7;
+        animation: none;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(234, 126, 75, 0.10);
+        background: rgba(255, 255, 255, 0.92);
       }
       .aula-preview-card:active {
-        transform: translate(1px, 1px);
-        box-shadow: 1px 1px 0 #0f172a;
+        transform: translateY(0);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
       }
       html[data-theme="dark"] .aula-preview-card {
-        background: #1e293b; color: #f8fafc; border-color: #94a3b8; box-shadow: 3px 3px 0 #94a3b8;
+        background: transparent; color: #f8fafc; box-shadow: none;
+      }
+      html[data-theme="dark"] .aula-preview-card:hover {
+        background: rgba(30, 41, 59, 0.85);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
       }
       .aula-preview-icon {
-        width: 40px; height: 40px; border-radius: 9px;
-        border: 1.5px solid #0f172a; display: flex;
+        width: 38px; height: 38px; border-radius: 10px;
+        border: none; display: flex;
         align-items: center; justify-content: center;
-        font-size: 1.15rem; flex-shrink: 0; background: #f8fafc;
+        font-size: 1.15rem; flex-shrink: 0; background: transparent;
         overflow: hidden;
       }
-      html[data-theme="dark"] .aula-preview-icon { background: #0f172a; border-color: #64748b; }
-      .aula-preview-icon img { width: 22px; height: 22px; object-fit: contain; }
+      html[data-theme="dark"] .aula-preview-icon { background: transparent; }
+      .aula-preview-icon img { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; }
       .aula-preview-body { min-width: 0; flex: 1; }
       .aula-preview-title {
         font-weight: 800; font-size: .9rem; line-height: 1.3;
