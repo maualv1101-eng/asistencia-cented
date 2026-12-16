@@ -1621,7 +1621,7 @@ function crearReproductorVideoAula(val, secOpts = {}) {
   return wrap;
 }
 
-const ICONO_TUERCA_DRIVE_URL = "https://drive.google.com/thumbnail?id=1XA0wahfTlDsOXCW0ZffXtrQovX_nppv8&sz=w128";
+const ICONO_TUERCA_DRIVE_URL = "https://drive.google.com/thumbnail?id=10PFUWmSdYse-ETE-Fly9BNhV2xCPp5AJ&sz=w128";
 
 function crearTarjetaEnlaceAula(lk, globalAutoLogo = true) {
   const urlRaw = String(lk.url || "").trim();
