@@ -1347,7 +1347,7 @@ window.addEventListener("load", inicializarGoogleAutoFill);
 
 // ── AULA DIGITAL INTEGRADA (ESTILO WIX MINIMALISTA + INTERCALADO + VIDEO AUTO-CROP) ──
 
-const EVA_DOC_AULA_URL = "https://script.google.com/macros/s/AKfycby0tjNS5kdTPc3M2XMGPA0TJgCn-1vWOlU0zm-GS5ajavrZkZxEAMFQQrFebeHz6KuP/exec";
+const EVA_DOC_AULA_URL = "https://script.google.com/macros/s/AKfycbx8yMt3K7o6H7J7bzpMTta1Ngop42Rzd-qddvedDhofoYCKq9xi9_s-wZVcVB8V-nfR/exec";
 const AULA_CACHE_KEY = "cented_aula_digital_cache_v2";
 
 const DEFAULT_AULA_CONFIG = {
