@@ -63,7 +63,9 @@
         --bg: #f4f3ef;
         --fg: #0d0d0d;
         --muted: rgba(13, 13, 13, 0.56);
-        --accent: #2b46ff;
+        --accent: #ea7e4b;
+        --btn-neutral: #52525b;
+        --btn-neutral-hover: #ea7e4b;
         --coral: #ea7e4b;
         --danger: #e53935;
         --ok: #00a86b;
@@ -232,7 +234,9 @@
       html[data-theme="dark"] {
         --bg: #121318; --fg: #f2f2f0;
         --muted: rgba(242, 242, 240, 0.58);
-        --accent: #6b8bff; --coral: #ff8559; --danger: #ff6b60;
+        --accent: #ff8559;
+        --btn-neutral: #3f3f46;
+        --btn-neutral-hover: #ff8559; --coral: #ff8559; --danger: #ff6b60;
         --ok: #29e0a0; --warn: #ffb340;
         --surface: rgba(28, 30, 38, 0.86);
         --surface-strong: #1e2028;
@@ -243,7 +247,7 @@
       }
       html[data-theme="dark"] body {
         background:
-          radial-gradient(circle at 12% 8%, rgba(107, 139, 255, 0.12), transparent 42%),
+          radial-gradient(circle at 12% 8%, rgba(161, 161, 170, 0.10), transparent 42%),
           radial-gradient(circle at 88% 92%, rgba(255, 133, 89, 0.08), transparent 42%),
           var(--bg);
         color: var(--fg);
@@ -256,7 +260,7 @@
       }
       html[data-theme="dark"] .btn-retro:hover {
         background: rgba(255, 255, 255, 0.07);
-        border-color: rgba(107, 139, 255, 0.35);
+        border-color: rgba(255, 133, 89, 0.38);
       }
       html[data-theme="dark"] .theme-toggle-row,
       html[data-theme="dark"] .google-autofill-box,
@@ -314,7 +318,7 @@
       body {
         background:
           radial-gradient(circle at 10% 8%, rgba(234, 126, 75, 0.06), transparent 42%),
-          radial-gradient(circle at 90% 90%, rgba(43, 70, 255, 0.06), transparent 44%),
+          radial-gradient(circle at 90% 90%, rgba(113, 113, 122, 0.06), transparent 44%),
           var(--bg);
         color: var(--fg);
         font-family: var(--fb); overflow-x: hidden;
@@ -399,8 +403,10 @@
       .btn-retro:nth-child(4) { animation-delay: .15s; }
       .btn-retro:nth-child(5) { animation-delay: .19s; }
       .btn-retro .btn-num {
-        font-family: var(--fh); font-size: 1.05rem; font-weight: 800;
-        margin-right: 1.25rem; color: var(--coral); opacity: .82;
+        font-family: "Helvetica Neue", Helvetica, Impact, Arial, sans-serif;
+        font-size: 1.12rem; font-weight: 800;
+        letter-spacing: 0.03em; font-variant-numeric: tabular-nums;
+        margin-right: 1.2rem; color: var(--muted); opacity: .78;
         transition: transform var(--tr), color var(--tr), opacity var(--tr);
       }
       .btn-retro .btn-text {
@@ -413,7 +419,7 @@
       }
       .btn-retro:hover {
         background: var(--surface-strong);
-        border-color: rgba(43, 70, 255, 0.16);
+        border-color: rgba(234, 126, 75, 0.30);
         box-shadow: var(--shadow-float);
         transform: translateY(-2px) translateX(4px);
       }
@@ -496,8 +502,8 @@
       }
       input:focus, select:focus, textarea:focus {
         background: var(--surface-strong);
-        box-shadow: 0 4px 18px rgba(43, 70, 255, 0.14);
-        border-color: rgba(43, 70, 255, 0.45);
+        box-shadow: 0 4px 18px rgba(234, 126, 75, 0.16);
+        border-color: rgba(234, 126, 75, 0.55);
       }
       .helper-text { font-size:.8rem; color:var(--muted); margin-top:.15rem; line-height:1.45; }
       .btn-link-clear {
@@ -527,7 +533,7 @@
       .alert-box.error { background:rgba(229, 57, 53, 0.11); border-color:rgba(229, 57, 53, 0.25); color:var(--danger); display:block; }
       .alert-box.success { background:rgba(0, 168, 107, 0.12); border-color:rgba(0, 168, 107, 0.25); color:#007d4f; display:block; }
       .alert-box.warning { background:rgba(217, 119, 6, 0.12); border-color:rgba(217, 119, 6, 0.25); color:#856404; display:block; }
-      .alert-box.info { background:rgba(43, 70, 255, 0.1); border-color:rgba(43, 70, 255, 0.22); color:var(--accent); display:block; }
+      .alert-box.info { background:rgba(234, 126, 75, 0.12); border-color:rgba(234, 126, 75, 0.28); color:var(--accent); display:block; }
 
       /* ── BOTONES ACCIÓN ──────────────────────────── */
       .form-actions { display:flex; flex-direction:column; gap:.75rem; margin-top:1.75rem; }
@@ -539,13 +545,14 @@
         text-align:center; width:100%; display:block; border-radius:12px;
       }
       .btn-submit {
-        background:var(--accent); color:#fff;
-        box-shadow: 0 8px 22px rgba(43, 70, 255, 0.24);
+        background: var(--btn-neutral); color: #fff;
+        box-shadow: 0 8px 20px rgba(24, 24, 27, 0.14);
       }
-      .btn-submit:hover:not(:disabled) {
-        transform:translateY(-2px);
-        box-shadow: 0 12px 28px rgba(43, 70, 255, 0.34);
-        filter: brightness(1.05);
+      .btn-submit:hover:not(:disabled),
+      .btn-submit:active:not(:disabled) {
+        background: var(--btn-neutral-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(234, 126, 75, 0.36);
       }
       .btn-submit:disabled {
         background: rgba(13, 13, 13, 0.08) !important;
@@ -692,8 +699,8 @@
       .aviso-video-audio-btn:disabled { opacity:.75; cursor:default; }
       .aviso-texto { font-size:.93rem; line-height:1.58; opacity:.88; margin-bottom:1rem; white-space:pre-line; text-align:center; }
       .aviso-footer { padding:.85rem 1.4rem 1.2rem; background:var(--surface-strong); position:sticky; bottom:0; border-top:1px solid var(--hairline); }
-      .aviso-btn { display:block; width:100%; padding:.85rem; font-family:var(--fh); font-weight:800; font-size:.95rem; letter-spacing:.5px; text-transform:uppercase; background:var(--accent); color:#fff; border:none; border-radius:12px; cursor:pointer; box-shadow:0 8px 20px rgba(43, 70, 255, 0.25); transition:transform .15s ease, filter .15s ease; }
-      .aviso-btn:hover { filter:brightness(1.06); transform:translateY(-1px); }
+      .aviso-btn { display:block; width:100%; padding:.85rem; font-family:var(--fh); font-weight:800; font-size:.95rem; letter-spacing:.5px; text-transform:uppercase; background:var(--btn-neutral); color:#fff; border:none; border-radius:12px; cursor:pointer; box-shadow:0 8px 20px rgba(24, 24, 27, 0.14); transition:transform .18s ease, background-color .18s ease, box-shadow .18s ease; }
+      .aviso-btn:hover, .aviso-btn:active { background:var(--btn-neutral-hover); box-shadow:0 12px 26px rgba(234, 126, 75, 0.34); transform:translateY(-1px); }
 
       @keyframes toastIn { from{transform:translateX(120%);opacity:0} to{transform:translateX(0);opacity:1} }
       @keyframes toastOut { to{transform:translateX(120%);opacity:0} }
