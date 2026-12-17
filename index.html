@@ -367,7 +367,7 @@
       }
       .brand h1 { font-family:var(--fh); font-size:1.75rem; font-weight:800; line-height:1.12; margin-top:.5rem; letter-spacing:-.8px; }
       .brand .subtitle { font-size:.8rem; letter-spacing:1.8px; text-transform:uppercase; color:var(--muted); margin-top:.25rem; }
-      #brand-logo-img { display:none; max-width:60px; max-height:60px; margin:.45rem 0; border-radius:10px; }
+      #brand-logo-img { display:none !important; max-width:60px; max-height:60px; margin:.45rem 0; border-radius:10px; }
       .live-status {
         display:flex; align-items:center; gap:.5rem;
         font-variant-numeric:tabular-nums; font-weight:700; font-size:.85rem;
@@ -790,15 +790,15 @@
     
       /* ── TRANSICIÓN TIPO APPLE (EXPANSIÓN A PANTALLA COMPLETA) Y ESTÉTICA WIX MINIMALISTA ── */
       body {
-        transition: padding 5.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 1.4s ease;
+        transition: padding 2.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.7s ease;
       }
       .app-container {
-        transition: max-width 5.4s cubic-bezier(0.22, 1, 0.36, 1),
-                    width 5.4s cubic-bezier(0.22, 1, 0.36, 1),
-                    padding 5.2s cubic-bezier(0.22, 1, 0.36, 1),
-                    border-radius 5.1s ease,
-                    box-shadow 5.1s ease,
-                    background-color 1.4s ease;
+        transition: max-width 2.7s cubic-bezier(0.16, 1, 0.3, 1),
+                    width 2.7s cubic-bezier(0.16, 1, 0.3, 1),
+                    padding 2.6s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-radius 2.55s cubic-bezier(0.16, 1, 0.3, 1),
+                    box-shadow 2.55s cubic-bezier(0.16, 1, 0.3, 1),
+                    background-color 0.7s ease;
       }
       body.aula-fullscreen::before,
       body.aula-fullscreen::after {
@@ -809,7 +809,7 @@
         width: clamp(48px, 14vw, 220px);
         pointer-events: none;
         z-index: 40;
-        animation: aulaSideGradientFade 5.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: aulaSideGradientFade 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
       body.aula-fullscreen::before {
         left: 0;
@@ -866,7 +866,7 @@
       }
 
       #view-aula-digital.active {
-        animation: aulaExpandIn 5.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: aulaExpandIn 2.55s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
       .aula-shell {
         width: 100%;
