@@ -788,48 +788,30 @@
       .eva-503-btn-secondary { background: #e2e8f0; color: #334155; }
       @keyframes evaFadeIn { from { opacity: 0; } to { opacity: 1; } }
     
-      /* ── TRANSICIÓN TIPO APPLE (EXPANSIÓN A PANTALLA COMPLETA) Y ESTÉTICA WIX MINIMALISTA ── */
+      /* ── TRANSICIÓN FLUIDA 60FPS (GPU: OPACITY + TRANSFORM + VELO SUAVE) ── */
       body {
-        transition: padding 2.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.7s ease;
+        transition: background-color 0.55s ease;
       }
       .app-container {
-        transition: max-width 2.7s cubic-bezier(0.16, 1, 0.3, 1),
-                    width 2.7s cubic-bezier(0.16, 1, 0.3, 1),
-                    padding 2.6s cubic-bezier(0.16, 1, 0.3, 1),
-                    border-radius 2.55s cubic-bezier(0.16, 1, 0.3, 1),
-                    box-shadow 2.55s cubic-bezier(0.16, 1, 0.3, 1),
-                    background-color 0.7s ease;
-      }
-      body.aula-fullscreen::before,
-      body.aula-fullscreen::after {
-        content: "";
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        width: clamp(48px, 14vw, 220px);
-        pointer-events: none;
-        z-index: 40;
-        animation: aulaSideGradientFade 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        transition: background-color 0.45s ease;
       }
       body.aula-fullscreen::before {
-        left: 0;
-        background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.85) 38%, rgba(255, 255, 255, 0) 100%);
-      }
-      body.aula-fullscreen::after {
-        right: 0;
-        background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0.85) 38%, rgba(255, 255, 255, 0) 100%);
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 40;
+        background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0) 15%, rgba(255, 255, 255, 0.92) 72%, #ffffff 100%);
+        will-change: opacity, transform;
+        animation: aulaVeilFade 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
       html[data-theme="dark"] body.aula-fullscreen::before {
-        background: linear-gradient(to right, #14151a 0%, rgba(20, 21, 26, 0.85) 38%, rgba(20, 21, 26, 0) 100%);
+        background: radial-gradient(circle at 50% 45%, rgba(20, 21, 26, 0) 15%, rgba(20, 21, 26, 0.92) 72%, #14151a 100%);
       }
-      html[data-theme="dark"] body.aula-fullscreen::after {
-        background: linear-gradient(to left, #14151a 0%, rgba(20, 21, 26, 0.85) 38%, rgba(20, 21, 26, 0) 100%);
-      }
-      @keyframes aulaSideGradientFade {
-        0% { opacity: 0; }
-        18% { opacity: 1; }
-        78% { opacity: 0.9; }
-        100% { opacity: 0; }
+      @keyframes aulaVeilFade {
+        0%   { opacity: 1; transform: scale(0.96); }
+        45%  { opacity: 0.7; transform: scale(1.02); }
+        100% { opacity: 0; transform: scale(1.06); }
       }
       body.aula-fullscreen {
         padding: 0 !important;
@@ -844,6 +826,8 @@
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         background: transparent !important;
         padding: clamp(1rem, 2.8vw, 2.5rem) clamp(1rem, 4vw, 4rem) 4rem !important;
       }
@@ -856,17 +840,48 @@
         color: #f1f5f9 !important;
       }
 
-      @keyframes aulaExpandIn {
-        0% { opacity: 0; transform: scale(0.96); }
-        100% { opacity: 1; transform: scale(1); }
+      @keyframes aulaGpuFadeIn {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 18px, 0) scale(0.985);
+        }
+        100% {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+      @keyframes aulaContentRise {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 12px, 0);
+        }
+        100% {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
       }
       @keyframes aulaSectionReveal {
-        0% { opacity: 0; transform: translateY(18px); }
-        100% { opacity: 1; transform: translateY(0); }
+        0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+        100% { opacity: 1; transform: translate3d(0, 0, 0); }
       }
 
       #view-aula-digital.active {
-        animation: aulaExpandIn 2.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        will-change: transform, opacity;
+        animation: aulaGpuFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      #view-aula-digital.active .aula-topbar {
+        animation: aulaContentRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+      }
+      #view-aula-digital.active .aula-hero-centered {
+        animation: aulaContentRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body.aula-fullscreen::before,
+        #view-aula-digital.active,
+        #view-aula-digital.active .aula-topbar,
+        #view-aula-digital.active .aula-hero-centered {
+          animation: none !important;
+        }
       }
       .aula-shell {
         width: 100%;
