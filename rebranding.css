@@ -1,0 +1,218 @@
+/* ================================================================
+   rebranding.css  (v2)
+   Estilos para la ventana emergente de anuncio y para el panel de
+   "Personalización de Marca". Archivo NUEVO, separado del CSS
+   original — no modifica ni sobreescribe ningún estilo existente.
+   ================================================================ */
+
+.rebrand-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.rebrand-modal-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rebrand-modal-box {
+  position: relative;
+  background: var(--bg-color, #f4f3ef);
+  color: var(--text-color, #0d0d0d);
+  max-width: 460px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  border: 2px solid #000;
+  box-shadow: 0 12px 0 rgba(0, 0, 0, 0.15);
+  padding: 1.75rem 1.5rem 1.5rem;
+  text-align: center;
+  transform: translateY(12px) scale(0.97);
+  transition: transform 0.25s ease;
+}
+
+.rebrand-modal-overlay.is-visible .rebrand-modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.rebrand-modal-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 0 auto 0.75rem;
+  display: block;
+  border-radius: 10px;
+}
+
+.rebrand-modal-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--accent-color, #2b46ff);
+  color: #fff;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.rebrand-modal-title {
+  font-family: "Syne", sans-serif;
+  font-size: 1.3rem;
+  margin: 0 0 0.9rem;
+  line-height: 1.2;
+}
+
+/* ---- Imagen grande del aviso: se adapta a horizontal o vertical ---- */
+.rebrand-modal-banner-wrap {
+  width: 100%;
+  max-height: 55vh;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.rebrand-modal-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 55vh;
+  object-fit: contain; /* nunca recorta ni deforma, sea horizontal o vertical */
+}
+
+.rebrand-modal-text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin: 0 0 1.25rem;
+  text-align: left;
+}
+
+.rebrand-modal-accept {
+  width: 100%;
+  border: 2px solid #000;
+  background: var(--accent-color, #2b46ff);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.rebrand-modal-accept:hover {
+  filter: brightness(1.08);
+}
+
+.rebrand-modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.65rem;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.55;
+  color: inherit;
+  z-index: 2;
+}
+
+.rebrand-modal-close:hover {
+  opacity: 1;
+}
+
+/* ---- Panel de personalización de marca ---- */
+.brand-step {
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.brand-step:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0.5rem;
+}
+
+.brand-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--accent-color, #2b46ff);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-right: 0.4rem;
+}
+
+.brand-session-note {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  background: rgba(43, 70, 255, 0.08);
+  border: 1px solid rgba(43, 70, 255, 0.25);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.brand-logo-preview,
+.brand-banner-preview {
+  margin-top: 0.6rem;
+  display: flex;
+  justify-content: center;
+}
+
+.brand-logo-preview img {
+  max-width: 110px;
+  max-height: 110px;
+  object-fit: contain;
+  border: 2px solid #000;
+  border-radius: 10px;
+  padding: 4px;
+  background: #fff;
+}
+
+.brand-banner-preview img {
+  max-width: 100%;
+  max-height: 260px;
+  width: auto;
+  height: auto;
+  object-fit: contain; /* horizontal o vertical, sin recorte */
+  border: 2px solid #000;
+  border-radius: 10px;
+  padding: 4px;
+  background: #fff;
+}
+
+@media (max-width: 480px) {
+  .rebrand-modal-box {
+    padding: 1.5rem 1.1rem 1.25rem;
+  }
+  .rebrand-modal-banner-wrap {
+    max-height: 40vh;
+  }
+  .rebrand-modal-banner {
+    max-height: 40vh;
+  }
+}

@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      base-uri 'self';
+      object-src 'none';
+      form-action 'self';
+      script-src 'self' https://unpkg.com https://accounts.google.com https://script.google.com https://script.googleusercontent.com;
+      style-src 'self' https://fonts.googleapis.com https://accounts.google.com 'unsafe-inline';
+      font-src https://fonts.gstatic.com;
+      connect-src https://script.google.com https://script.googleusercontent.com https://accounts.google.com;
+      frame-src https://accounts.google.com https://maualvarado1101.wixsite.com https://www.google.com https://drive.google.com https://www.youtube.com https://www.dropbox.com https://mega.nz https://www.mediafire.com;
+      img-src 'self' https: data: blob:;
+      media-src 'self' https: blob:;
+      worker-src blob:;
+      upgrade-insecure-requests;
+    " />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Grupo CENTED Academy Pro Education | Aula Digital y Control de Asistencia — Sistemas Informáticos</title>
+    <meta name="description" content="Portal oficial de Grupo CENTED Academy Pro Education (El Salvador): Aula Digital, recursos académicos, diseño gráfico, sistemas informáticos, generación de clave única y control de asistencia en tiempo real." />
+    <meta name="keywords" content="Grupo CENTED Academy Pro Education, CENTED El Salvador, Aula Digital CENTED, Control de Asistencia CENTED, Sistemas Informáticos, Diseño Gráfico, Informática, grupocented.fyi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Grupo CENTED Academy Pro Education" />
+    <meta name="application-name" content="CENTED Aula Digital" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="https://grupocented.fyi/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://grupocented.fyi/" />
+    <meta property="og:site_name" content="Grupo CENTED Academy Pro Education" />
+    <meta property="og:locale" content="es_SV" />
+    <meta property="og:locale:alternate" content="es_LA" />
+    <meta property="og:title" content="Grupo CENTED Academy Pro Education | Aula Digital y Asistencia" />
+    <meta property="og:description" content="Accede al Aula Digital, materiales de clase, registro de asistencia y clave única estudiantil del Departamento de Sistemas Informáticos — Grupo CENTED Academy Pro Education." />
+    <meta property="og:image" content="https://grupocented.fyi/LOGO.png" />
+    <meta property="og:image:secure_url" content="https://grupocented.fyi/LOGO.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2000" />
+    <meta property="og:image:height" content="2000" />
+    <meta property="og:image:alt" content="Logo oficial de Grupo CENTED Academy Pro Education" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://grupocented.fyi/" />
+    <meta name="twitter:title" content="Grupo CENTED Academy Pro Education | Aula Digital y Asistencia" />
+    <meta name="twitter:description" content="Portal oficial del Aula Digital y Control de Asistencia — Departamento de Sistemas Informáticos, El Salvador." />
+    <meta name="twitter:image" content="https://grupocented.fyi/LOGO.png" />
+    <meta name="twitter:image:alt" content="Grupo CENTED Academy Pro Education" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "EducationalOrganization",
+            "@id": "https://grupocented.fyi/#organization",
+            "name": "Grupo CENTED Academy Pro Education",
+            "alternateName": ["CENTED", "Grupo Cented", "CENTED Academy Pro Education"],
+            "url": "https://grupocented.fyi/",
+            "email": "soporte@grupocented.fyi",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://grupocented.fyi/#logo",
+              "url": "https://grupocented.fyi/LOGO.png",
+              "contentUrl": "https://grupocented.fyi/LOGO.png",
+              "width": 2000,
+              "height": 2000,
+              "caption": "Grupo CENTED Academy Pro Education"
+            },
+            "image": "https://grupocented.fyi/LOGO.png",
+            "description": "Academia de formación técnica en Sistemas Informáticos, Diseño Gráfico, Mecanografía e Informática en El Salvador.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Ilopango",
+              "addressRegion": "San Salvador",
+              "addressCountry": "SV"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 13.716795758900204,
+              "longitude": -89.1001956388224
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "El Salvador"
+            },
+            "knowsAbout": ["Sistemas Informáticos", "Diseño Gráfico", "Informática", "Aula Digital"],
+            "sameAs": [
+              "https://maualvarado1101.wixsite.com/cented"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://grupocented.fyi/#website",
+            "url": "https://grupocented.fyi/",
+            "name": "Grupo CENTED Academy Pro Education — Aula Digital",
+            "description": "Portal oficial de Aula Digital y Control de Asistencia de Grupo CENTED Academy Pro Education.",
+            "inLanguage": "es-SV",
+            "publisher": { "@id": "https://grupocented.fyi/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://grupocented.fyi/#webpage",
+            "url": "https://grupocented.fyi/",
+            "name": "Grupo CENTED Academy Pro Education | Aula Digital y Control de Asistencia",
+            "description": "Ingreso al Aula Digital, registro de asistencia estudiantil y generación de Clave Única.",
+            "inLanguage": "es-SV",
+            "isPartOf": { "@id": "https://grupocented.fyi/#website" },
+            "about": { "@id": "https://grupocented.fyi/#organization" },
+            "primaryImageOfPage": { "@id": "https://grupocented.fyi/#logo" },
+            "breadcrumb": { "@id": "https://grupocented.fyi/#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://grupocented.fyi/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portal Principal CENTED",
+                "item": "https://grupocented.fyi/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Aula Digital y Control de Asistencia",
+                "item": "https://grupocented.fyi/#aula-digital"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Cented Asistencia" />
+    <link rel="icon" id="favicon-link" href="https://grupocented.fyi/LOGO.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="https://grupocented.fyi/LOGO.png" sizes="180x180" />
+    <link rel="preconnect" href="https://script.google.com" crossorigin />
+    <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://accounts.google.com" />
+    <link rel="dns-prefetch" href="https://drive.google.com" />
+    <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@400;700&family=Syne:wght@700;800&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <style>
+      
+      :root {
+        --bg: #f4f3ef;
+        --fg: #0d0d0d;
+        --muted: rgba(13, 13, 13, 0.56);
+        --accent: #ea7e4b;
+        --btn-neutral: #52525b;
+        --btn-neutral-hover: #ea7e4b;
+        --coral: #ea7e4b;
+        --danger: #e53935;
+        --ok: #00a86b;
+        --warn: #d97706;
+        --surface: rgba(255, 255, 255, 0.84);
+        --surface-strong: #ffffff;
+        --hairline: rgba(13, 13, 13, 0.08);
+        --bw: 1px;
+        --br: 14px;
+        --fh: "Syne", sans-serif;
+        --fb: "Plus Jakarta Sans", "Space Grotesk", system-ui, -apple-system, sans-serif;
+        --shadow: 0 22px 60px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.04);
+        --shadow-float: 0 14px 32px rgba(15, 23, 42, 0.11), 0 4px 12px rgba(234, 126, 75, 0.08);
+        --shadow-soft: 0 4px 16px rgba(15, 23, 42, 0.04);
+        --tr: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html { scroll-behavior: smooth; }
+      button, a, select, input { touch-action: manipulation; }
+
+      @keyframes alertConfirmPulse {
+        0%   { opacity: 0.4; transform: translate3d(0, 10px, 0) scale(0.985); }
+        55%  { opacity: 1;   transform: translate3d(0, -2px, 0) scale(1.01); }
+        100% { opacity: 1;   transform: translate3d(0, 0, 0) scale(1); }
+      }
+      #alertRegistro {
+        scroll-margin-top: 28px;
+      }
+      .alert-box.alert-confirm-pulse {
+        animation: alertConfirmPulse 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+        will-change: transform, opacity;
+        scroll-margin-top: 28px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .alert-box.alert-confirm-pulse { animation: none; }
+      }
+
+      
+      .cented-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 30000;
+        background: linear-gradient(160deg, #ffffff 0%, #f3f4f6 45%, #d4d4d8 78%, #18181b 100%);
+        background-size: 220% 220%;
+        animation: splashBgShift 10s ease-in-out forwards;
+        color: #0a0a0a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        text-align: center;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        opacity: 1;
+        transition: opacity 0.6s cubic-bezier(.22,1,.36,1), visibility 0.6s ease;
+      }
+      .cented-splash.is-hiding {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .cented-splash-skip {
+        position: absolute;
+        top: 1.1rem;
+        right: 1.25rem;
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(8px);
+        color: #111111;
+        border: 1px solid rgba(0, 0, 0, 0.14);
+        border-radius: 999px;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+      .cented-splash-skip:hover {
+        background: #111111;
+        color: #ffffff;
+      }
+      .cented-splash-inner {
+        width: 100%;
+        max-width: 520px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        animation: splashEnter 0.75s cubic-bezier(.22,1,.36,1) forwards;
+      }
+      .cented-splash-logo {
+        width: clamp(92px, 22vw, 132px);
+        height: auto;
+        object-fit: contain;
+        margin-bottom: 0.35rem;
+        filter: grayscale(100%) contrast(1.45) brightness(0.75) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.14));
+        animation: splashLogoReveal 0.9s cubic-bezier(.22,1,.36,1) forwards;
+      }
+      .cented-splash-fecha {
+        font-size: clamp(0.84rem, 2.3vw, 0.95rem);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: #3f3f46;
+      }
+      .cented-splash-hora {
+        font-size: clamp(1.45rem, 4.4vw, 2rem);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+        color: #09090b;
+        line-height: 1.1;
+      }
+      .cented-splash-welcome {
+        font-size: clamp(1rem, 2.9vw, 1.18rem);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: #18181b;
+        margin-top: 0.15rem;
+      }
+      .cented-splash-dedicatoria-wrap {
+        width: 100%;
+        max-width: 470px;
+        height: clamp(150px, 27vh, 215px);
+        margin-top: 0.75rem;
+        overflow: hidden;
+        position: relative;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      }
+      .cented-splash-dedicatoria {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        font-size: clamp(0.78rem, 2.1vw, 0.88rem);
+        line-height: 1.5;
+        color: #27272a;
+        padding: 0 0.5rem;
+        animation: splashTextRise 10s linear forwards;
+      }
+      .cented-splash-dedicatoria p { margin: 0; }
+      .cented-splash-dedicatoria .ded-strong { font-weight: 600; color: #09090b; }
+      .cented-splash-dedicatoria .ded-firma {
+        font-weight: 600; font-size: 0.78rem; letter-spacing: 0.02em;
+        color: #09090b; margin-top: 0.25rem;
+      }
+      .cented-splash-line {
+        width: min(140px, 42vw);
+        height: 2px;
+        background: rgba(0, 0, 0, 0.12);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 0.55rem;
+      }
+      .cented-splash-line-fill {
+        width: 100%;
+        height: 100%;
+        background: #09090b;
+        transform-origin: left center;
+        animation: splashProgress 10s linear forwards;
+      }
+      @keyframes splashBgShift {
+        0% { background-position: 0% 0%; }
+        50% { background-position: 45% 45%; }
+        100% { background-position: 15% 15%; }
+      }
+      @keyframes splashEnter {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes splashLogoReveal {
+        from { opacity: 0; transform: scale(0.92); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes splashTextRise {
+        0% { opacity: 0; transform: translateY(72%); }
+        8% { opacity: 1; }
+        92% { opacity: 1; }
+        100% { opacity: 0.92; transform: translateY(-68%); }
+      }
+      @keyframes splashProgress {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+
+      
+      html[data-theme="dark"] {
+        --bg: #121318; --fg: #f2f2f0;
+        --muted: rgba(242, 242, 240, 0.58);
+        --accent: #ff8559;
+        --btn-neutral: #3f3f46;
+        --btn-neutral-hover: #ff8559; --coral: #ff8559; --danger: #ff6b60;
+        --ok: #29e0a0; --warn: #ffb340;
+        --surface: rgba(28, 30, 38, 0.86);
+        --surface-strong: #1e2028;
+        --hairline: rgba(255, 255, 255, 0.09);
+        --shadow: 0 24px 64px rgba(0, 0, 0, 0.52), 0 4px 16px rgba(0, 0, 0, 0.28);
+        --shadow-float: 0 14px 32px rgba(0, 0, 0, 0.45);
+        --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.24);
+      }
+      html[data-theme="dark"] body {
+        background:
+          radial-gradient(circle at 12% 8%, rgba(161, 161, 170, 0.10), transparent 42%),
+          radial-gradient(circle at 88% 92%, rgba(255, 133, 89, 0.08), transparent 42%),
+          var(--bg);
+        color: var(--fg);
+      }
+      html[data-theme="dark"] .app-container { background: var(--surface); color: var(--fg); box-shadow: var(--shadow); }
+      html[data-theme="dark"] .brand .badge { background: rgba(255, 255, 255, 0.1); color: var(--fg); }
+      html[data-theme="dark"] .overlay-texture {
+        background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 0),
+                          linear-gradient(rgba(255,255,255,.02) 1px, transparent 0);
+      }
+      html[data-theme="dark"] .btn-retro:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 133, 89, 0.38);
+      }
+      html[data-theme="dark"] .theme-toggle-row,
+      html[data-theme="dark"] .google-autofill-box,
+      html[data-theme="dark"] .mystery-info-card,
+      html[data-theme="dark"] .mystery-chat-box,
+      html[data-theme="dark"] .stat-box,
+      html[data-theme="dark"] .map-caption {
+        background: rgba(255, 255, 255, 0.04);
+      }
+      html[data-theme="dark"] .mobile-zoom-warning {
+        background: rgba(255, 179, 64, 0.14);
+        color: #ffe8a3;
+        border-color: rgba(255, 179, 64, 0.35);
+      }
+      html[data-theme="dark"] input[type="text"],
+      html[data-theme="dark"] input[type="email"],
+      html[data-theme="dark"] input[type="password"],
+      html[data-theme="dark"] input[type="tel"],
+      html[data-theme="dark"] select,
+      html[data-theme="dark"] textarea {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--fg);
+        border-color: var(--hairline);
+      }
+      html[data-theme="dark"] select option { background: #1e2028; color: #f2f2f0; }
+      html[data-theme="dark"] input:focus,
+      html[data-theme="dark"] select:focus,
+      html[data-theme="dark"] textarea:focus {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      html[data-theme="dark"] .toast-card,
+      html[data-theme="dark"] .aviso-card { background: #1e2028; color: var(--fg); }
+      html[data-theme="dark"] .aviso-head,
+      html[data-theme="dark"] .aviso-footer { background: #1e2028; }
+      html[data-theme="dark"] .geo-status-box.disabled { background: rgba(255, 255, 255, 0.04); color: var(--muted); }
+      html[data-theme="dark"] .btn-back,
+      html[data-theme="dark"] .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--fg);
+      }
+      html[data-theme="dark"] .btn-submit:disabled {
+        background: rgba(255, 255, 255, 0.08) !important;
+        color: rgba(255, 255, 255, 0.32) !important;
+      }
+      html[data-theme="dark"] .eva-503-card { background: #1d1e24; color: var(--fg); border: 1px solid var(--hairline); border-top: 5px solid var(--danger); }
+      html[data-theme="dark"] .eva-503-card h3 { color: var(--fg); }
+      html[data-theme="dark"] .eva-503-card p { color: #c7cad3; }
+      html[data-theme="dark"] .eva-503-detalle { background: #14151a; border-color: #2f3340; color: #b6bac5; }
+      html { transition: background-color .25s ease; }
+      body, .app-container, input, select, textarea, .toast-card {
+        transition: background-color var(--tr), color var(--tr), border-color var(--tr), box-shadow var(--tr);
+      }
+
+      
+      body {
+        background:
+          radial-gradient(circle at 10% 8%, rgba(234, 126, 75, 0.06), transparent 42%),
+          radial-gradient(circle at 90% 90%, rgba(113, 113, 122, 0.06), transparent 44%),
+          var(--bg);
+        color: var(--fg);
+        font-family: var(--fb); overflow-x: hidden;
+        min-height: 100vh; display: flex;
+        justify-content: center; align-items: center; padding: 2rem;
+      }
+      .overlay-texture {
+        position: fixed; inset: 0;
+        background-image: radial-gradient(rgba(0,0,0,.03) 1px, transparent 0),
+                          linear-gradient(rgba(13,13,13,.02) 1px, transparent 0);
+        background-size: 24px 24px; pointer-events: none; z-index: 999;
+      }
+      .app-container {
+        width: 100%; max-width: 720px; background: var(--surface);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--hairline); border-radius: 20px;
+        padding: 2.35rem; box-shadow: var(--shadow);
+        position: relative; z-index: 10;
+      }
+
+      
+      .card-view { display: none; }
+      .card-view.active {
+        display: block;
+        animation: fadeIn .42s cubic-bezier(.19,1,.22,1) forwards;
+      }
+      @keyframes fadeIn {
+        from { opacity:0; transform:translateY(12px); filter: blur(2px); }
+        to { opacity:1; transform:translateY(0); filter: blur(0); }
+      }
+      @keyframes menuItemReveal {
+        from { opacity:0; transform:translateY(8px); }
+        to { opacity:1; transform:translateY(0); }
+      }
+
+      
+      .main-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1.35rem; }
+      .brand .badge {
+        background: rgba(13, 13, 13, 0.06);
+        color: var(--fg);
+        font-size: .7rem; font-weight: 700;
+        padding: .24rem .68rem; border-radius: 999px;
+        letter-spacing: 1.6px; text-transform: uppercase;
+        display: inline-block;
+      }
+      .brand h1 { font-family:var(--fh); font-size:1.75rem; font-weight:800; line-height:1.12; margin-top:.5rem; letter-spacing:-.8px; }
+      .brand .subtitle { font-size:.8rem; letter-spacing:1.8px; text-transform:uppercase; color:var(--muted); margin-top:.25rem; }
+      #brand-logo-img { display:none !important; max-width:60px; max-height:60px; margin:.45rem 0; border-radius:10px; }
+      .live-status {
+        display:flex; align-items:center; gap:.5rem;
+        font-variant-numeric:tabular-nums; font-weight:700; font-size:.85rem;
+        border:1px solid var(--hairline); padding:.45rem .85rem;
+        background:var(--surface-strong); border-radius:999px;
+        box-shadow:var(--shadow-soft); white-space:nowrap;
+      }
+      .status-dot { width:8px; height:8px; background:var(--ok); border-radius:50%; animation:pulse 1.6s infinite; transition:background-color .2s ease; }
+      .status-dot.slow { background:var(--warn); }
+      .status-dot.offline { background:var(--danger); animation:none; }
+      .editorial-line {
+        border:none; height:1.5px;
+        background: linear-gradient(90deg, rgba(234, 126, 75, 0.85) 0%, rgba(234, 126, 75, 0.22) 100%);
+        border-radius: 2px;
+        margin-bottom:1.85rem;
+      }
+
+      
+      .menu-grid { display:flex; flex-direction:column; gap:.55rem; }
+      .btn-retro {
+        background: transparent;
+        border: 1px solid transparent;
+        padding: 1.05rem 1.25rem;
+        display:flex; align-items:center; text-align:left; cursor:pointer;
+        font-family:var(--fb); color:var(--fg);
+        transition: transform var(--tr), background-color var(--tr), box-shadow var(--tr), border-color var(--tr);
+        width:100%; text-decoration:none; border-radius: var(--br);
+        animation: menuItemReveal .45s cubic-bezier(.22,1,.36,1) both;
+      }
+      .btn-retro:nth-child(1) { animation-delay: .03s; }
+      .btn-retro:nth-child(2) { animation-delay: .07s; }
+      .btn-retro:nth-child(3) { animation-delay: .11s; }
+      .btn-retro:nth-child(4) { animation-delay: .15s; }
+      .btn-retro:nth-child(5) { animation-delay: .19s; }
+      .btn-retro .btn-num {
+        font-family: "Helvetica Neue", Helvetica, Impact, Arial, sans-serif;
+        font-size: 1.12rem; font-weight: 800;
+        letter-spacing: 0.03em; font-variant-numeric: tabular-nums;
+        margin-right: 1.2rem; color: var(--muted); opacity: .78;
+        transition: transform var(--tr), color var(--tr), opacity var(--tr);
+      }
+      .btn-retro .btn-text {
+        font-size: 1.08rem; font-weight: 700; flex-grow: 1; letter-spacing: -.01em;
+      }
+      .btn-retro .btn-arrow {
+        font-size: 1.25rem; color: var(--accent);
+        transform: translateX(-8px); opacity: 0;
+        transition: transform var(--tr), opacity var(--tr);
+      }
+      .btn-retro:hover {
+        background: var(--surface-strong);
+        border-color: rgba(234, 126, 75, 0.30);
+        box-shadow: var(--shadow-float);
+        transform: translateY(-2px) translateX(4px);
+      }
+      .btn-retro:hover .btn-num { transform: scale(1.12); opacity: 1; color: var(--accent); }
+      .btn-retro:hover .btn-arrow { transform: translateX(0); opacity: 1; }
+      .btn-retro:active { transform: translateY(0); box-shadow: var(--shadow-soft); }
+
+      
+      .comunidad-links-container {
+        margin-top: 1.6rem; margin-bottom: 1.35rem;
+        display: flex; flex-direction: column; gap: .75rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--hairline);
+      }
+      .comunidad-label {
+        font-size: .76rem; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 1.2px; color: var(--muted);
+        display: flex; align-items: center; gap: .45rem;
+      }
+      .comunidad-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: .65rem;
+      }
+      .btn-community-link {
+        display: flex !important; align-items: center; gap: .6rem;
+        padding: .82rem 1.05rem !important;
+        border: none !important;
+        border-radius: 12px !important;
+        color: #ffffff !important;
+        font-weight: 700; font-size: .86rem;
+        text-decoration: none;
+        transition: transform var(--tr), box-shadow var(--tr), filter var(--tr) !important;
+      }
+      .btn-community-link.whatsapp-link {
+        background: #22c55e !important;
+        box-shadow: 0 6px 18px rgba(34, 197, 94, 0.24) !important;
+      }
+      .btn-community-link.spotify-link {
+        justify-content: center;
+        background: #1DB954 !important;
+        box-shadow: 0 6px 18px rgba(29, 185, 84, 0.24) !important;
+      }
+      .btn-community-link:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+      }
+      .btn-community-link.whatsapp-link:hover {
+        box-shadow: 0 12px 26px rgba(34, 197, 94, 0.34) !important;
+      }
+      .btn-community-link.spotify-link:hover {
+        box-shadow: 0 12px 26px rgba(29, 185, 84, 0.34) !important;
+      }
+
+      
+      .portal-footer-note {
+        font-size: .78rem; color: var(--muted);
+        margin-top: .5rem; text-align: center; line-height: 1.55;
+      }
+      .portal-footer-note a {
+        color: var(--accent); text-decoration: none; font-weight: 600;
+      }
+      .portal-footer-note a:hover { text-decoration: underline; }
+
+      
+      .view-title {
+        font-family: var(--fh); font-size: 1.35rem; font-weight: 800;
+        margin-bottom: 1.6rem; text-transform: uppercase; letter-spacing: -.4px;
+      }
+      .input-group { display:flex; flex-direction:column; gap:.45rem; margin-bottom:1.35rem; }
+      .input-group label {
+        font-size: .78rem; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 1px; color: var(--muted);
+      }
+      input[type="text"], input[type="email"], input[type="password"], input[type="tel"], select, textarea {
+        width:100%; padding:.9rem 1rem; font-family:var(--fb); font-size:.98rem;
+        border:1px solid var(--hairline); background:var(--surface-strong); color:var(--fg);
+        outline:none; transition:all var(--tr); border-radius:12px;
+        box-shadow: var(--shadow-soft);
+      }
+      input:focus, select:focus, textarea:focus {
+        background: var(--surface-strong);
+        box-shadow: 0 4px 18px rgba(234, 126, 75, 0.16);
+        border-color: rgba(234, 126, 75, 0.55);
+      }
+      .helper-text { font-size:.8rem; color:var(--muted); margin-top:.15rem; line-height:1.45; }
+      .btn-link-clear {
+        background:none; border:none; padding:0; margin-top:.35rem;
+        font-family:var(--fb); font-size:.8rem; font-weight:700;
+        color:var(--accent); cursor:pointer; text-align:left; text-decoration:underline;
+        display:none;
+      }
+      .google-autofill-box {
+        padding: 1rem;
+        margin-bottom: 1.4rem;
+        border: 1px solid var(--hairline);
+        border-radius: var(--br);
+        background: rgba(13, 13, 13, 0.025);
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        align-items: flex-start;
+      }
+
+      
+      .alert-box {
+        padding:.9rem 1rem; border:1px solid transparent; font-weight:700;
+        margin-bottom:1.35rem; font-size:.88rem; line-height:1.45;
+        display:none; border-radius:12px;
+      }
+      .alert-box.error { background:rgba(229, 57, 53, 0.11); border-color:rgba(229, 57, 53, 0.25); color:var(--danger); display:block; }
+      .alert-box.success { background:rgba(0, 168, 107, 0.12); border-color:rgba(0, 168, 107, 0.25); color:#007d4f; display:block; }
+      .alert-box.warning { background:rgba(217, 119, 6, 0.12); border-color:rgba(217, 119, 6, 0.25); color:#856404; display:block; }
+      .alert-box.info { background:rgba(234, 126, 75, 0.12); border-color:rgba(234, 126, 75, 0.28); color:var(--accent); display:block; }
+
+      
+      .form-actions { display:flex; flex-direction:column; gap:.75rem; margin-top:1.75rem; }
+      .form-actions.row-layout { flex-direction:row; }
+      .btn-submit, .btn-back, .btn-danger, .btn-secondary {
+        padding:.95rem 1.1rem; font-family:var(--fb); font-size:.95rem; font-weight:700;
+        cursor:pointer; border:1px solid transparent;
+        text-transform:uppercase; letter-spacing:.8px; transition:all var(--tr);
+        text-align:center; width:100%; display:block; border-radius:12px;
+      }
+      .btn-submit {
+        background: var(--btn-neutral); color: #fff;
+        box-shadow: 0 8px 20px rgba(24, 24, 27, 0.14);
+      }
+      .btn-submit:hover:not(:disabled),
+      .btn-submit:active:not(:disabled) {
+        background: var(--btn-neutral-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(234, 126, 75, 0.36);
+      }
+      .btn-submit:disabled {
+        background: rgba(13, 13, 13, 0.08) !important;
+        color: rgba(13, 13, 13, 0.38) !important;
+        box-shadow: none; cursor:not-allowed;
+      }
+      .btn-back {
+        background: rgba(13, 13, 13, 0.03);
+        border-color: var(--hairline);
+        color: var(--fg);
+      }
+      .btn-back:hover { background: var(--surface-strong); box-shadow: var(--shadow-soft); transform:translateY(-1px); }
+      .btn-danger { background:var(--danger); color:#fff; flex:1; box-shadow: 0 6px 18px rgba(229, 57, 53, 0.24); }
+      .btn-danger:hover { transform:translateY(-1px); filter:brightness(1.05); }
+      .btn-secondary {
+        background: var(--surface-strong); color: var(--fg);
+        border-color: var(--hairline); box-shadow: var(--shadow-soft);
+      }
+      .btn-secondary:hover { box-shadow: var(--shadow-float); transform:translateY(-1px); }
+
+      
+      .geo-toggle-row, .theme-toggle-row {
+        display:flex; align-items:center; justify-content:space-between;
+        padding:.85rem 1.05rem; margin-bottom:1.25rem;
+        border:1px solid var(--hairline); border-radius: var(--br);
+        background: rgba(13, 13, 13, 0.025);
+      }
+      .theme-toggle-row { margin-bottom:1rem; }
+      .geo-toggle-label { font-size:.86rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+      .geo-toggle-label span, .theme-toggle-label { display:block; font-size:.75rem; font-weight:400; opacity:.65; text-transform:none; margin-top:.2rem; }
+      .theme-toggle-label { font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; display:flex; align-items:center; gap:.5rem; opacity:.85; }
+      .toggle-switch { position:relative; width:48px; height:26px; cursor:pointer; flex-shrink:0; }
+      .toggle-switch input { opacity:0; width:0; height:0; }
+      .toggle-slider {
+        position:absolute; inset:0; background:rgba(13, 13, 13, 0.18);
+        border-radius:28px; transition:background .3s;
+      }
+      .toggle-slider::before {
+        content:""; position:absolute; width:20px; height:20px;
+        left:3px; top:3px; background:#fff; border-radius:50%;
+        transition:transform .3s; box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+      }
+      .toggle-switch input:checked + .toggle-slider { background:var(--ok); }
+      .toggle-switch input:checked + .toggle-slider::before { transform:translateX(22px); }
+
+      
+      .geo-status-box {
+        display:flex; align-items:center; gap:.8rem; padding:.9rem 1rem;
+        margin-bottom:1.35rem; border:1px solid transparent;
+        border-radius:var(--br); font-size:.88rem; font-weight:700;
+      }
+      .geo-status-box.checking { background:rgba(217, 119, 6, 0.12); border-color:rgba(217, 119, 6, 0.25); color:#856404; }
+      .geo-status-box.ok { background:rgba(0, 168, 107, 0.12); border-color:rgba(0, 168, 107, 0.25); color:#007d4f; }
+      .geo-status-box.fail { background:rgba(229, 57, 53, 0.11); border-color:rgba(229, 57, 53, 0.25); color:var(--danger); }
+      .geo-status-box.disabled { background:rgba(13, 13, 13, 0.03); border-color:var(--hairline); color:var(--muted); }
+      .geo-dot { font-size:1.2rem; flex-shrink:0; }
+
+      
+      .map-status-container {
+        border:1px solid var(--hairline); border-radius:var(--br);
+        overflow:hidden; margin-bottom:1.35rem; box-shadow:var(--shadow-soft);
+      }
+      .map-caption {
+        padding:.65rem 1rem; font-size:.76rem; font-weight:700;
+        text-transform:uppercase; letter-spacing:.6px;
+        background:rgba(13, 13, 13, 0.025); border-bottom:1px solid var(--hairline);
+        color: var(--muted);
+      }
+      .map-status-container iframe { width:100%; height:220px; border:none; display:block; }
+
+      .mystery-info-card {
+        border: 1px solid var(--hairline);
+        border-radius: var(--br);
+        background: rgba(13, 13, 13, 0.025);
+        padding: 1.05rem 1.15rem;
+        margin-bottom: 1.25rem;
+        box-shadow: var(--shadow-soft);
+        font-size: .86rem;
+        line-height: 1.58;
+      }
+      .mystery-chat-box {
+        border: 1px solid var(--hairline);
+        border-radius: var(--br);
+        background: rgba(13, 13, 13, 0.02);
+        padding: 1rem;
+        min-height: 200px;
+        max-height: 280px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: .75rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .stats-counter-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem; }
+      .stat-box { border:1px solid var(--hairline); padding:1.5rem 1rem; text-align:center; background:rgba(13,13,13,0.025); border-radius:var(--br); }
+      .stat-box .stat-num { display:block; font-family:var(--fh); font-size:2.8rem; font-weight:800; line-height:1; margin-bottom:.5rem; }
+      .stat-box .stat-label { font-size:.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+
+      
+      .toast-container { position:fixed; top:20px; right:20px; z-index:10000; display:flex; flex-direction:column; gap:10px; max-width:320px; }
+      .toast-card { background:var(--surface-strong); color:var(--fg); border:1px solid var(--hairline); box-shadow:var(--shadow-float); padding:.95rem 1.1rem; font-family:var(--fb); font-size:.9rem; font-weight:700; animation:toastIn .3s cubic-bezier(.19,1,.22,1) forwards; border-radius:12px; }
+      .toast-card.success { border-left:4px solid var(--ok); }
+      .toast-card.info { border-left:4px solid var(--accent); }
+      .toast-card.warning { border-left:4px solid var(--warn); }
+
+      
+      .hp-field { position:absolute!important; left:-9999px!important; top:-9999px!important; width:1px!important; height:1px!important; overflow:hidden!important; opacity:0!important; pointer-events:none!important; }
+
+      
+      .mobile-zoom-warning { display:none; background:rgba(217, 119, 6, 0.12); border:1px solid rgba(217, 119, 6, 0.25); padding:.85rem 1rem; margin-bottom:1.35rem; font-size:.84rem; gap:.8rem; align-items:center; border-radius:12px; }
+
+      
+      #aviso-overlay {
+        position:fixed; inset:0; background:rgba(13,13,13,.58);
+        display:none; align-items:center; justify-content:center;
+        z-index:20000; padding:1rem; backdrop-filter:blur(5px);
+      }
+      #aviso-overlay.visible { display:flex; }
+      .aviso-card {
+        position:relative; background:var(--surface-strong); color:var(--fg);
+        border:1px solid var(--hairline); border-radius:20px;
+        box-shadow:0 24px 64px rgba(15, 23, 42, 0.28); width:100%; max-width:480px;
+        max-height:92dvh; overflow-y:auto; padding:0;
+        font-family:var(--fb); animation:avisoIn .3s cubic-bezier(.19,1,.22,1) forwards;
+        display:flex; flex-direction:column;
+      }
+      @keyframes avisoIn { from{transform:scale(.94) translateY(16px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+      .aviso-head { padding:1.4rem 1.4rem .85rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; border-bottom:1px solid var(--hairline); background:var(--surface-strong); position:sticky; top:0; z-index:2; }
+      .aviso-close { position:absolute; top:.8rem; right:.95rem; background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--fg); opacity:.5; line-height:1; transition:opacity var(--tr); }
+      .aviso-close:hover { opacity:1; }
+      .aviso-logo { width:64px; height:64px; object-fit:contain; border-radius:10px; }
+      .aviso-badge { display:inline-flex; align-items:center; gap:.4rem; background:var(--accent); color:#fff; font-size:.7rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:.3rem .8rem; border-radius:999px; }
+      .aviso-titulo { font-family:var(--fh); font-size:1.25rem; font-weight:800; text-align:center; line-height:1.2; margin-top:.2rem; }
+      .aviso-body { padding:1rem 1.4rem; flex:1; }
+      .aviso-media-wrap { width:100%; border-radius:12px; border:1px solid var(--hairline); overflow:hidden; margin-bottom:1rem; background:#000; display:none; }
+      .aviso-media-wrap.visible { display:block; }
+      .aviso-media-img { display:block; width:100%; height:auto; max-height:55dvh; object-fit:contain; background:#000; }
+      .aviso-media-img.portrait { max-height:70dvh; }
+      .aviso-media-video { display:block; width:100%; max-height:55dvh; background:#000; border-radius:0; }
+      .aviso-media-iframe { width:100%; aspect-ratio:16/9; border:none; display:block; border-radius:0; }
+      .aviso-media-iframe.portrait-frame { width:min(100%,360px); height:min(60dvh,640px); aspect-ratio:9/16; max-height:60dvh; margin:0 auto; }
+      .aviso-video-audio-btn { display:block; width:100%; margin:.65rem auto 0; padding:.7rem .9rem; border:none; border-radius:10px; background:var(--accent); color:#fff; font:700 .9rem var(--fh); cursor:pointer; }
+      .aviso-video-audio-btn:disabled { opacity:.75; cursor:default; }
+      .aviso-texto { font-size:.93rem; line-height:1.58; opacity:.88; margin-bottom:1rem; white-space:pre-line; text-align:center; }
+      .aviso-footer { padding:.85rem 1.4rem 1.2rem; background:var(--surface-strong); position:sticky; bottom:0; border-top:1px solid var(--hairline); }
+      .aviso-btn { display:block; width:100%; padding:.85rem; font-family:var(--fh); font-weight:800; font-size:.95rem; letter-spacing:.5px; text-transform:uppercase; background:var(--btn-neutral); color:#fff; border:none; border-radius:12px; cursor:pointer; box-shadow:0 8px 20px rgba(24, 24, 27, 0.14); transition:transform .18s ease, background-color .18s ease, box-shadow .18s ease; }
+      .aviso-btn:hover, .aviso-btn:active { background:var(--btn-neutral-hover); box-shadow:0 12px 26px rgba(234, 126, 75, 0.34); transform:translateY(-1px); }
+
+      @keyframes toastIn { from{transform:translateX(120%);opacity:0} to{transform:translateX(0);opacity:1} }
+      @keyframes toastOut { to{transform:translateX(120%);opacity:0} }
+      @keyframes pulse { 0%{opacity:.4} 50%{opacity:1} 100%{opacity:.4} }
+
+      @media (max-width: 480px) {
+        body { padding:.75rem; align-items:flex-start; }
+        .app-container { padding:1.35rem; border-radius:16px; }
+        .main-header { flex-direction:column; gap:.85rem; }
+        .live-status { width:100%; justify-content:center; }
+        .form-actions.row-layout { flex-direction:column; }
+        .toast-container { left:10px; right:10px; max-width:none; }
+        .mobile-zoom-warning { display:flex; }
+        .stats-counter-grid { gap:.8rem; }
+        .aviso-card { max-width:100%; border-radius:16px; }
+        .aviso-titulo { font-size:1.1rem; }
+        .map-status-container iframe { height:170px; }
+      }
+
+      
+      .eva-503-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 26000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(4px);
+        animation: evaFadeIn 0.2s ease-out;
+      }
+      .eva-503-overlay.activo { display: flex; }
+      .eva-503-card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        color: #1e293b;
+        border-radius: 16px;
+        padding: 1.75rem;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+        border-top: 5px solid #ef4444;
+        text-align: center;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .eva-503-badge {
+        display: inline-block;
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        margin-bottom: 0.75rem;
+      }
+      .eva-503-card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; color: #0f172a; }
+      .eva-503-card p { margin: 0 0 1.25rem; font-size: 0.92rem; line-height: 1.5; color: #475569; }
+      .eva-503-detalle {
+        display: block;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.78rem;
+        color: #64748b;
+        margin-bottom: 1.25rem;
+        word-break: break-word;
+      }
+      .eva-503-actions { display: flex; gap: 0.65rem; justify-content: center; }
+      .eva-503-btn {
+        flex: 1;
+        padding: 0.65rem 1rem;
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: transform 0.1s ease, opacity 0.15s ease;
+      }
+      .eva-503-btn:active { transform: scale(0.98); }
+      .eva-503-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+      .eva-503-btn-primary { background: #2563eb; color: #ffffff; }
+      .eva-503-btn-secondary { background: #e2e8f0; color: #334155; }
+      @keyframes evaFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+      
+      body {
+        transition: background-color 0.55s ease;
+      }
+      .app-container {
+        transition: background-color 0.45s ease;
+      }
+      body.aula-fullscreen::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 40;
+        background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0) 15%, rgba(255, 255, 255, 0.92) 72%, #ffffff 100%);
+        will-change: opacity, transform;
+        animation: aulaVeilFade 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      html[data-theme="dark"] body.aula-fullscreen::before {
+        background: radial-gradient(circle at 50% 45%, rgba(20, 21, 26, 0) 15%, rgba(20, 21, 26, 0.92) 72%, #14151a 100%);
+      }
+      @keyframes aulaVeilFade {
+        0%   { opacity: 1; transform: scale(0.96); }
+        45%  { opacity: 0.7; transform: scale(1.02); }
+        100% { opacity: 0; transform: scale(1.06); }
+      }
+      body.aula-fullscreen {
+        padding: 0 !important;
+        background: radial-gradient(circle at 12% 10%, rgba(234, 126, 75, 0.06) 0%, transparent 42%),
+                    radial-gradient(circle at 88% 22%, rgba(43, 70, 255, 0.05) 0%, transparent 45%),
+                    linear-gradient(180deg, #ffffff 0%, #fcfcfd 55%, #f8fafc 100%) !important;
+      }
+      body.aula-fullscreen .app-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        min-height: 100vh;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: transparent !important;
+        padding: clamp(1rem, 2.8vw, 2.5rem) clamp(1rem, 4vw, 4rem) 4rem !important;
+      }
+      body.aula-fullscreen .main-header {
+        display: none !important;
+      }
+      html[data-theme="dark"] body.aula-fullscreen,
+      html[data-theme="dark"] body.aula-fullscreen .app-container {
+        background: #14151a !important;
+        color: #f1f5f9 !important;
+      }
+
+      @keyframes aulaGpuFadeIn {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 18px, 0) scale(0.985);
+        }
+        100% {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+      @keyframes aulaContentRise {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 12px, 0);
+        }
+        100% {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+      @keyframes aulaSectionReveal {
+        0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+        100% { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+
+      #view-aula-digital.active {
+        will-change: transform, opacity;
+        animation: aulaGpuFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      #view-aula-digital.active .aula-topbar {
+        animation: aulaContentRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+      }
+      #view-aula-digital.active .aula-hero-centered {
+        animation: aulaContentRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body.aula-fullscreen::before,
+        #view-aula-digital.active,
+        #view-aula-digital.active .aula-topbar,
+        #view-aula-digital.active .aula-hero-centered {
+          animation: none !important;
+        }
+      }
+      .aula-shell {
+        width: 100%;
+        max-width: min(96vw, 1680px);
+        margin: 0 auto;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        color: #1e293b;
+      }
+      html[data-theme="dark"] .aula-shell { color: #f1f5f9; }
+
+      .aula-topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: .75rem; flex-wrap: wrap; margin-bottom: 1.75rem;
+      }
+      .aula-nav-pill {
+        display: inline-flex; align-items: center; gap: .4rem;
+        padding: .55rem 1.05rem; border-radius: 999px;
+        border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a;
+        font-weight: 700; font-size: .84rem; cursor: pointer;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      }
+      .aula-nav-pill:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09);
+        border-color: #94a3b8;
+      }
+      html[data-theme="dark"] .aula-nav-pill {
+        background: #1e293b; color: #f8fafc; border-color: #334155;
+      }
+
+      
+      .aula-hero-centered {
+        width: 100%;
+        max-width: min(94vw, 1080px);
+        margin: 0 auto 3.5rem;
+        text-align: center;
+        padding: 0.5rem 0 2rem;
+      }
+      .aula-hero-brand {
+        display: inline-flex; align-items: center; justify-content: center;
+        gap: .85rem; margin-bottom: 1.65rem; flex-wrap: wrap;
+      }
+      .aula-hero-logo {
+        height: 64px; width: auto; object-fit: contain;
+      }
+      .aula-hero-brand-text {
+        text-align: left;
+      }
+      .aula-hero-brand-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800; font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+        letter-spacing: .06em; color: #64748b; line-height: 1.1;
+      }
+      .aula-hero-brand-sub {
+        font-size: .74rem; font-weight: 700; letter-spacing: .16em;
+        color: #94a3b8; text-transform: uppercase; margin-top: 3px;
+      }
+      .aula-welcome-copy {
+        font-family: 'Zilla Slab', Georgia, serif;
+        font-size: clamp(1.22rem, 2.25vw, 1.52rem);
+        line-height: 1.72;
+        color: #1f2937;
+        white-space: pre-line;
+      }
+      html[data-theme="dark"] .aula-welcome-copy { color: #e2e8f0; }
+      .aula-welcome-block {
+        margin-bottom: 1.65rem;
+      }
+      .aula-date-highlight {
+        color: #ea7e4b;
+        font-weight: 600;
+      }
+
+      
+      .aula-editorial-section {
+        padding: clamp(2rem, 4vw, 3.5rem) 0;
+        border-top: 1px solid rgba(226, 232, 240, 0.7);
+        opacity: 0;
+        filter: blur(4px);
+        transform: translateY(26px);
+        transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 1s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .aula-editorial-section.is-visible {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+      html[data-theme="dark"] .aula-editorial-section { border-top-color: #272935; }
+
+      .aula-split-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: clamp(1.8rem, 4.5vw, 4.5rem);
+        align-items: center;
+      }
+      .aula-split-grid.invert .aula-media-col { order: 2; }
+      .aula-split-grid.invert .aula-content-col { order: 1; }
+      @media (max-width: 820px) {
+        .aula-split-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+        .aula-split-grid.invert .aula-media-col { order: 1; }
+        .aula-split-grid.invert .aula-content-col { order: 2; }
+      }
+
+      .aula-single-col {
+        width: 100%;
+        max-width: min(94vw, 1380px);
+        margin: 0 auto;
+      }
+
+      
+      .aula-media-frame {
+        width: 100%;
+        max-width: min(100%, 560px);
+        margin: 0 auto;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #f8fafc;
+        box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+        transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .35s ease;
+      }
+      .aula-media-frame:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 24px 54px rgba(15, 23, 42, 0.18), 0 6px 16px rgba(15, 23, 42, 0.08);
+      }
+      .aula-media-frame video {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+      .aula-media-frame iframe {
+        width: 100%; height: 100%; border: 0; display: block;
+      }
+      .aula-media-frame img {
+        width: 100%; height: auto; display: block; object-fit: cover;
+      }
+
+      
+      .aula-ed-kicker {
+        font-family: 'Zilla Slab', Georgia, serif;
+        font-size: clamp(.92rem, 1.4vw, 1.05rem);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: #111827;
+        margin: 0 0 .35rem;
+      }
+      html[data-theme="dark"] .aula-ed-kicker { color: #f8fafc; }
+      .aula-ed-tema {
+        font-family: 'Zilla Slab', Georgia, serif;
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        font-weight: 500;
+        line-height: 1.2;
+        color: #0f172a;
+        margin: 0 0 .85rem;
+      }
+      html[data-theme="dark"] .aula-ed-tema { color: #ffffff; }
+      .aula-ed-divider {
+        width: 100%;
+        height: 1.5px;
+        background: #f4976c;
+        margin-bottom: .75rem;
+        border-radius: 2px;
+      }
+      .aula-ed-week {
+        font-family: 'Zilla Slab', Georgia, serif;
+        font-size: .88rem;
+        font-weight: 700;
+        color: #ea7e4b;
+        margin-bottom: .35rem;
+      }
+      .aula-ed-desc {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: .95rem;
+        line-height: 1.65;
+        color: #475569;
+        white-space: pre-line;
+        margin-bottom: 1.25rem;
+      }
+      html[data-theme="dark"] .aula-ed-desc { color: #cbd5e1; }
+
+      
+      @keyframes aulaBtnGentleVibe {
+        0%, 82%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+        86% { transform: translate3d(-1.5px, -0.5px, 0) rotate(-0.4deg); }
+        90% { transform: translate3d(1.5px, 0.5px, 0) rotate(0.4deg); }
+        94% { transform: translate3d(-1px, 0, 0) rotate(-0.25deg); }
+        97% { transform: translate3d(1px, 0, 0) rotate(0.2deg); }
+      }
+      .aula-links-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+        gap: 1rem 1.35rem;
+      }
+      .aula-preview-card {
+        display: flex; align-items: center; gap: .85rem;
+        padding: .75rem 1rem;
+        border: none; border-radius: 14px;
+        background: transparent; color: #0f172a;
+        text-decoration: none;
+        box-shadow: none;
+        animation: aulaBtnGentleVibe 3s ease-in-out infinite;
+        transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow .28s ease,
+                    background .25s ease;
+      }
+      .aula-preview-card:hover {
+        animation: none;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(234, 126, 75, 0.10);
+        background: rgba(255, 255, 255, 0.92);
+      }
+      .aula-preview-card:active {
+        transform: translateY(0);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+      }
+      html[data-theme="dark"] .aula-preview-card {
+        background: transparent; color: #f8fafc; box-shadow: none;
+      }
+      html[data-theme="dark"] .aula-preview-card:hover {
+        background: rgba(30, 41, 59, 0.85);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      }
+      .aula-preview-icon {
+        width: 38px; height: 38px; border-radius: 10px;
+        border: none; display: flex;
+        align-items: center; justify-content: center;
+        font-size: 1.15rem; flex-shrink: 0; background: transparent;
+        overflow: hidden;
+      }
+      html[data-theme="dark"] .aula-preview-icon { background: transparent; }
+      .aula-preview-icon img { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; }
+      .aula-preview-body { min-width: 0; flex: 1; }
+      .aula-preview-title {
+        font-weight: 800; font-size: .9rem; line-height: 1.3;
+        white-space: normal; word-break: break-word; overflow-wrap: anywhere;
+      }
+      .aula-preview-sub {
+        font-size: .78rem; opacity: .78; margin-top: 3px; line-height: 1.35;
+        white-space: normal; word-break: break-word; overflow-wrap: anywhere;
+      }
+      .aula-preview-domain {
+        font-size: .68rem; font-weight: 700; color: #ea7e4b;
+        text-transform: uppercase; letter-spacing: .04em; margin-top: 2px;
+      }
+
+      
+      .aula-footer-editorial {
+        max-width: 1040px;
+        margin: 2.5rem auto 0;
+        padding-top: 2.5rem;
+        border-top: 1px solid #f1f5f9;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .85s cubic-bezier(0.22, 1, 0.36, 1), transform .85s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .aula-footer-editorial.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      html[data-theme="dark"] .aula-footer-editorial { border-top-color: #272935; }
+      .aula-footer-editorial img {
+        width: auto; max-width: min(100%, 980px); height: auto;
+        display: block; margin: 1.5rem auto 0;
+        border-radius: 12px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.16);
+        transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .35s ease;
+      }
+      .aula-footer-editorial img:hover {
+        transform: scale(1.015);
+        box-shadow: 0 26px 56px rgba(15, 23, 42, 0.22);
+      }
+      .aula-topbar-right {
+        display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+      }
+      .aula-topbar-logos {
+        display: inline-flex; align-items: center; gap: .45rem;
+        padding: .3rem .6rem; border-radius: 999px;
+        border: 1.5px solid #e2e8f0; background: #ffffff;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      }
+      .aula-topbar-logos img {
+        height: 28px; width: auto; object-fit: contain; border-radius: 50%;
+        transition: transform .25s ease;
+      }
+      .aula-topbar-logos img:hover { transform: scale(1.12); }
+      html[data-theme="dark"] .aula-topbar-logos { background: #1e293b; border-color: #334155; }
+
+    
+      
+      .aula-admin-dock {
+        max-width: 1040px;
+        margin: 3rem auto 0;
+        padding-top: 1.5rem;
+        border-top: 1px dashed #cbd5e1;
+        text-align: center;
+      }
+      html[data-theme="dark"] .aula-admin-dock { border-top-color: #334155; }
+      .aula-admin-trigger {
+        display: inline-flex; align-items: center; gap: .45rem;
+        padding: .55rem 1.15rem; border-radius: 999px;
+        border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+        font-weight: 700; font-size: .82rem; cursor: pointer;
+        transition: all .2s ease;
+      }
+      .aula-admin-trigger:hover {
+        border-color: #0f172a; color: #0f172a; background: #ffffff;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      }
+      html[data-theme="dark"] .aula-admin-trigger {
+        background: #1e293b; color: #cbd5e1; border-color: #475569;
+      }
+      .aula-admin-overlay {
+        position: fixed; inset: 0; z-index: 10050;
+        background: rgba(15, 23, 42, 0.58);
+        backdrop-filter: blur(5px);
+        display: none; align-items: center; justify-content: center;
+        padding: 1rem;
+      }
+      .aula-admin-overlay.activo { display: flex; }
+      .aula-admin-modal {
+        width: 100%; max-width: 540px;
+        background: #ffffff; color: #0f172a;
+        border: 2px solid #0f172a; border-radius: 16px;
+        box-shadow: 8px 8px 0 #0f172a;
+        padding: 1.4rem;
+        max-height: 88vh; overflow-y: auto;
+        text-align: left;
+      }
+      html[data-theme="dark"] .aula-admin-modal {
+        background: #1d1e24; color: #f8fafc; border-color: #94a3b8; box-shadow: 8px 8px 0 #94a3b8;
+      }
+      .aula-admin-content-box {
+        margin-top: .85rem; padding: 1rem;
+        border: 1.5px solid #cbd5e1; border-radius: 10px;
+        background: #f8fafc; white-space: pre-wrap;
+        word-break: break-word; overflow-wrap: anywhere;
+        font-size: .9rem; line-height: 1.6;
+      }
+      html[data-theme="dark"] .aula-admin-content-box {
+        background: #111318; border-color: #334155;
+      }
+      .aula-admin-content-box a {
+        color: #2563eb; font-weight: 700; text-decoration: underline;
+        word-break: break-all;
+      }
+      html[data-theme="dark"] .aula-admin-content-box a { color: #60a5fa; }
+
+    </style>
+  
+  </head>
+  <body>
+    
+    <div id="cented-splash" class="cented-splash" role="status" aria-live="polite" aria-label="Cargando portal institucional">
+      <button type="button" id="splash-skip-btn" class="cented-splash-skip">Entrar →</button>
+      <div class="cented-splash-inner">
+        <img id="splash-logo-img" class="cented-splash-logo" src="LOGO-lite.png" alt="Logo Grupo CENTED" fetchpriority="high" decoding="async" />
+        <p id="splash-fecha" class="cented-splash-fecha">Cargando fecha...</p>
+        <p id="splash-hora" class="cented-splash-hora">00:00:00 PM</p>
+        <p class="cented-splash-welcome">Bienvenido, querido estudiante</p>
+
+        <div class="cented-splash-dedicatoria-wrap" aria-label="Mensaje de bienvenida institucional">
+          <div class="cented-splash-dedicatoria">
+            <p>Gracias por asistir, por dar lo mejor de ti y por esforzarte clase a clase, incluso en los días en que aprender parece un reto.</p>
+            <p class="ded-strong">Tu constancia y tus ganas de superarte son lo que le da vida a esta academia.</p>
+            <p>Durante demasiado tiempo, el aprendizaje solo ocurría dentro de cuatro paredes, limitado a un horario y a un salón.</p>
+            <p class="ded-strong">Hoy, eso cambia.</p>
+            <p>El Aula Digital de Grupo Cented Academy Pro Education es tu espacio de aprendizaje extendido: un lugar diseñado para que el conocimiento te acompañe a donde vayas, practiques sin miedo a equivocarte y transformes cada duda en una nueva habilidad.</p>
+            <p>Aquí tienes tus materiales, tus prácticas y tus recursos en un solo lugar, disponibles cada vez que decidas dar un paso más.</p>
+            <p class="ded-strong">El futuro no se espera. Se programa, se diseña y se construye desde hoy. Tu aprendizaje no termina cuando termina la clase: comienza aquí.</p>
+            <p class="ded-firma">— Equipo Académico de Grupo Cented Academy Pro Education</p>
+          </div>
+        </div>
+
+        <div class="cented-splash-line" aria-hidden="true">
+          <div class="cented-splash-line-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay-texture" aria-hidden="true"></div>
+    <div id="toast-box-container" class="toast-container" aria-live="polite"></div>
+
+    
+    <div id="aviso-overlay" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo-txt">
+      <div class="aviso-card">
+        <div class="aviso-head">
+          <button type="button" class="aviso-close" id="aviso-close-x" aria-label="Cerrar aviso">✕</button>
+          <img id="aviso-logo-img" class="aviso-logo" src="https://grupocented.fyi/LOGO.png" alt="Logo institucional" />
+          <span class="aviso-badge">📢 Aviso Institucional</span>
+          <h2 class="aviso-titulo" id="aviso-titulo-txt">¡Tenemos un nuevo nombre!</h2>
+        </div>
+        <div class="aviso-body">
+          <div class="aviso-media-wrap" id="aviso-media-wrap"></div>
+          <p class="aviso-texto" id="aviso-texto-txt">A partir de hoy, <strong>Grupo Cented</strong> pasa a ser <strong>Grupo Cented Academy Pro Education</strong>. Seguimos siendo el mismo equipo, la misma comunidad — solo con una nueva identidad.</p>
+        </div>
+        <div class="aviso-footer">
+          <button type="button" class="aviso-btn" id="aviso-btn-continuar">Entendido, continuar</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="modal-auth-clave" style="display:none; position:fixed; inset:0; background:rgba(13,13,13,.75); z-index:25000; align-items:center; justify-content:center; padding:1rem; backdrop-filter:blur(3px);">
+      <div class="aviso-card" style="max-width:420px; padding:1.5rem; text-align:left;">
+        <h3 style="font-family:var(--fh); font-size:1.2rem; margin-bottom:.5rem;">🔒 Autorización Docente</h3>
+        <p style="font-size:.88rem; opacity:.85; margin-bottom:1rem;" id="modal-auth-student-name">
+          Ingresa la clave del docente para consultar la Clave Única de este estudiante:
+        </p>
+        <div class="input-group" style="margin-bottom:1rem;">
+          <label for="auth-admin-pass">Clave de Seguridad *</label>
+          <input type="password" id="auth-admin-pass" placeholder="••••" autocomplete="new-password" spellcheck="false" autocapitalize="off" />
+        </div>
+        <div id="alertAuthClave" class="alert-box"></div>
+        <div class="form-actions row-layout" style="margin-top:1rem;">
+          <button type="button" id="btn-confirm-auth-clave" class="btn-submit" style="padding:.8rem;">✓ Confirmar</button>
+          <button type="button" id="btn-cancel-auth-clave" class="btn-back" style="padding:.8rem;">✕ Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <main class="app-container">
+      <div class="mobile-zoom-warning">
+        <span>📱</span>
+        <p><strong>¿Se ve muy grande?</strong> Activa la <strong>"Vista de computadora"</strong> en los 3 puntos de tu navegador.</p>
+      </div>
+
+      <header class="main-header">
+        <div class="brand">
+          <span class="badge">出席 AULA DIGITAL + ASISTENCIA</span>
+          <img id="brand-logo-img" alt="Logo institucional" />
+          <h1 id="brand-title-text">GRUPO CENTED ACADEMY PRO EDUCATION</h1>
+          <p class="subtitle">DEPARTAMENTO DE SISTEMAS INFORMÁTICOS</p>
+        </div>
+        <div class="live-status" id="live-status-pill" title="Estado de conexión con el servidor">
+          <span class="status-dot" id="live-status-dot"></span>
+          <span id="live-clock">00:00:00 PM</span>
+        </div>
+      </header>
+
+      <hr class="editorial-line" />
+
+      
+      <section id="view-menu" class="card-view active">
+        <div class="theme-toggle-row">
+          <span class="theme-toggle-label"><span id="theme-icon">🌙</span> Modo Oscuro</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="theme-toggle-input" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="menu-grid">
+          <button type="button" class="btn-retro" id="btn-menu-aula">
+            <span class="btn-num">01</span>
+            <span class="btn-text">Ir al Aula Digital</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button type="button" class="btn-retro" id="btn-menu-register">
+            <span class="btn-num">02</span>
+            <span class="btn-text">Registrar Asistencia</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button type="button" class="btn-retro" id="btn-menu-keygen">
+            <span class="btn-num">03</span>
+            <span class="btn-text">Generar Mi Clave Única</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button type="button" class="btn-retro" id="btn-menu-mystery">
+            <span class="btn-num">04</span>
+            <span class="btn-text">Caja del Misterio</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <a href="https://maualvarado1101.wixsite.com/cented" target="_blank" rel="noopener noreferrer" class="btn-retro" id="btn-menu-conocenos">
+            <span class="btn-num">05</span>
+            <span class="btn-text">Conócenos</span>
+            <span class="btn-arrow">↗</span>
+          </a>
+        </div>
+
+        
+        <div class="comunidad-links-container">
+          <div class="comunidad-label">
+            <span>💬</span> GRUPOS DE WHATSAPP Y PLAYLIST COLABORATIVA
+          </div>
+
+          <div class="comunidad-grid">
+            
+            <a href="https://chat.whatsapp.com/HAdxuMHzKgaHz2fveoQn5d" target="_blank" rel="noopener noreferrer" class="btn-community-link whatsapp-link" style="display:flex; align-items:center; gap:.6rem; padding:.8rem 1rem; border:var(--bw) solid var(--fg); border-radius:calc(var(--br) - 4px); background:#25D366; color:#ffffff; font-weight:700; font-size:.85rem; text-decoration:none; box-shadow:3px 3px 0 var(--fg); transition:all var(--tr);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.099 4.017 4.014-1.052zm12.359-6.495c-.298-.149-1.764-.87-2.037-.97-.272-.099-.47-.149-.669.149-.198.297-.768.97-.941 1.168-.173.198-.347.223-.645.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
+              <span>Grupo Curso de Verano</span>
+            </a>
+
+            
+            <a href="https://chat.whatsapp.com/LImpnjogjcUKiBJNeNu2FP" target="_blank" rel="noopener noreferrer" class="btn-community-link whatsapp-link" style="display:flex; align-items:center; gap:.6rem; padding:.8rem 1rem; border:var(--bw) solid var(--fg); border-radius:calc(var(--br) - 4px); background:#25D366; color:#ffffff; font-weight:700; font-size:.85rem; text-decoration:none; box-shadow:3px 3px 0 var(--fg); transition:all var(--tr);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.099 4.017 4.014-1.052zm12.359-6.495c-.298-.149-1.764-.87-2.037-.97-.272-.099-.47-.149-.669.149-.198.297-.768.97-.941 1.168-.173.198-.347.223-.645.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
+              <span>Grupo Matutino</span>
+            </a>
+          </div>
+
+          
+          <a href="https://open.spotify.com/playlist/3tX9NHZxN9VdFGjUtzTKrF?si=999dc49a422a45b8&pt=4b9d224defdf265bc8c3c0616d8519b4" target="_blank" rel="noopener noreferrer" class="btn-community-link spotify-link" style="display:flex; align-items:center; justify-content:center; gap:.6rem; padding:.85rem 1rem; border:var(--bw) solid var(--fg); border-radius:calc(var(--br) - 4px); background:#1DB954; color:#ffffff; font-weight:700; font-size:.85rem; text-decoration:none; box-shadow:3px 3px 0 var(--fg); transition:all var(--tr);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            <span>🎵 Playlist Colaborativa (Únete en Spotify)</span>
+          </a>
+        </div>
+
+        <p class="portal-footer-note" style="margin-top:1.1rem;">
+          © 2027 Tec. Mauricio Alvarado · Depto. Sistemas Informáticos · Grupo Cented Academy Pro Education
+        </p>
+        <p class="portal-footer-note">
+          Soporte técnico: <a href="mailto:soporte@grupocented.fyi">soporte@grupocented.fyi</a> ·
+          <a href="https://maualvarado1101.wixsite.com/cented" target="_blank" rel="noopener noreferrer">
+            Política de privacidad y tratamiento de datos
+          </a>
+        </p>
+      </section>
+
+    
+      <section id="view-register" class="card-view">
+        <h2 class="view-title">【 登録 】 Registrar Asistencia</h2>
+        <div id="geo-status-box" class="geo-status-box checking" style="flex-wrap:wrap;">
+          <span class="geo-dot">📍</span>
+          <span id="geo-status-text" style="flex:1;">Verificando ubicación...</span>
+          <button type="button" id="btn-retry-geo" class="btn-secondary" style="display:none;width:100%;margin-top:.5rem;padding:.65rem;font-size:.85rem;">
+            🔄 Solicitar / Reintentar ubicación (GPS)
+          </button>
+        </div>
+        <div class="map-status-container">
+          <div class="map-caption">📍 Ubicación del CENTED — debes estar a máx. 1 km</div>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.0268373300473!2d-89.10019229999999!3d13.716824399999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6337fb4732f1a9%3A0x274444715eeeaab5!2sCENTED!5e0!3m2!1sen!2ssv!4v1785780891511!5m2!1sen!2ssv"
+            loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Mapa CENTED"></iframe>
+        </div>
+
+        
+        <details style="margin-bottom:1rem;">
+          <summary style="font-size:.82rem;font-weight:700;cursor:pointer;opacity:.65;text-transform:uppercase;letter-spacing:1px;">
+            💡 ¿Olvidaste tu Clave Única? — Toca aquí
+          </summary>
+
+          <div class="input-group" style="margin-top:.6rem;margin-bottom:0;">
+            <label for="reg-student-select">Busca tu nombre para recordar la clave:</label>
+
+            <select id="reg-student-select">
+              <option value="" selected>-- Selecciona tu Nombre para recordar clave --</option>
+            </select>
+
+            <small class="helper-text">
+              Requiere autorización docente para mostrar la Clave Única.
+            </small>
+
+            <small class="helper-text"
+              id="reg-student-list-status"
+              role="status"
+              aria-live="polite">
+              La lista se carga al abrir Registro de asistencia.
+            </small>
+
+            <button type="button"
+              id="btn-reload-students"
+              class="btn-back"
+              style="display:none;width:100%;margin-top:.5rem;">
+              ↻ Recargar nombres
+            </button>
+          </div>
+        </details>
+
+        <div id="alertRegistro" class="alert-box"></div>
+        <form id="form-register">
+          <div class="hp-field" aria-hidden="true">
+            <label for="reg-website">Sitio web</label>
+            <input type="text" id="reg-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="input-group">
+            <label for="reg-key">Tu Clave Única (4 caracteres) *</label>
+            <input type="password" id="reg-key" maxlength="4" placeholder="Ej: F2BQ" required autocomplete="off"
+              style="text-transform:uppercase;letter-spacing:4px;font-size:1.3rem;" />
+            <button type="button" id="btn-clear-saved-key" class="btn-link-clear">
+              ✕ No soy yo (borrar clave guardada en este dispositivo)
+            </button>
+          </div>
+          <input type="hidden" id="reg-teacher" value="" />
+          <div class="input-group">
+            <label for="reg-group">Grupo *</label>
+            <select id="reg-group" required>
+              <option value="" disabled selected>-- Selecciona --</option>
+              <option value="Mañana">Mañana</option>
+              <option value="Tarde">Tarde</option>
+            </select>
+          </div>
+
+          <input type="hidden" id="firma-valor" value="" />
+
+          <div class="form-actions">
+            <button type="submit" id="btnRegistrar" class="btn-submit">✓ Enviar Asistencia</button>
+            <button type="button" class="btn-back" id="btn-back-register">← Volver</button>
+          </div>
+        </form>
+      </section>
+
+      
+      <section id="view-keygen" class="card-view">
+        <h2 class="view-title">【 鍵作成 】 Generar Mi Clave</h2>
+        <div id="alertGenerarClave" class="alert-box"></div>
+        <form id="form-keygen">
+          <div class="hp-field" aria-hidden="true">
+            <label for="gen-website">Sitio web</label>
+            <input type="text" id="gen-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="google-autofill-box">
+            <div id="google-autofill-btn"></div>
+            <small class="helper-text">Opcional: rellena tu nombre y correo de Gmail con 1 clic.</small>
+          </div>
+
+          <div class="input-group">
+            <label for="gen-name">Nombre Completo *</label>
+            <input type="text" id="gen-name" name="name" maxlength="120" placeholder="Ej: Tatiana Abigail Flores Ortiz" required autocomplete="name" />
+            <small class="helper-text">Nombre y al menos un apellido, mayúscula inicial en cada palabra.</small>
+          </div>
+          <div class="input-group">
+            <label for="gen-teacher">Docente Principal *</label>
+            <select id="gen-teacher" required>
+              <option value="" disabled selected>-- Selecciona tu Docente --</option>
+              <option value="Mauricio Alvarado">Mauricio Alvarado</option>
+              <option value="Wilfredo Pineda">Wilfredo Pineda</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="gen-phone">Teléfono <span style="opacity:.5;font-weight:400;text-transform:none;">(opcional)</span></label>
+            <input type="tel" id="gen-phone" name="tel" maxlength="9" pattern="[267][0-9]{3}-[0-9]{4}" title="8 dígitos empezando con 2, 6 o 7 (Ej: 7123-4567)" placeholder="Ej: 7123-4567" autocomplete="tel-national" inputmode="numeric" />
+            <small class="helper-text">8 dígitos. Si lo omites, se guardará como "---".</small>
+          </div>
+          <div class="input-group">
+            <label for="gen-email">Correo Electrónico <span style="opacity:.5;font-weight:400;text-transform:none;">(opcional)</span></label>
+            <input type="email" id="gen-email" name="email" maxlength="120" placeholder="Ej: nombre@correo.com" autocomplete="email" inputmode="email" />
+            <small class="helper-text">Si lo omites, se guardará como "---".</small>
+          </div>
+          <div class="input-group">
+            <label for="gen-birthday">Cumpleaños DD/MM</label>
+            <input type="text" id="gen-birthday" maxlength="5" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])" title="Formato DD/MM (Ej: 15/08)" placeholder="Ej: 15/08" autocomplete="off" inputmode="numeric" />
+            <small class="helper-text">es obligacion al menos que sea menor de edad pida asistencia a su docente</small>
+          </div>
+          <details style="margin-bottom:1rem;">
+            <summary style="font-size:.82rem;font-weight:700;cursor:pointer;opacity:.65;text-transform:uppercase;letter-spacing:1px;">
+              ¿Tienes un código de excepción?
+            </summary>
+            <div class="input-group" style="margin-top:.6rem;margin-bottom:0;">
+              <label for="gen-override">Código de excepción</label>
+              <input type="password" id="gen-override" placeholder="Solo si el docente te lo proporcionó" autocomplete="off" />
+              <small class="helper-text">Permite omitir ciertas validaciones. Déjalo en blanco si no lo tienes.</small>
+            </div>
+          </details>
+          <div id="claveGeneradaContainer" style="display:none;margin-top:1.5rem;margin-bottom:1.5rem;">
+            <div class="alert-box success" style="display:block;margin-bottom:.5rem;">🎉 ¡Clave lista! Guárdala, es permanente:</div>
+            <div class="stat-box" id="claveCapturaArea" style="padding:1rem;background:#fff;">
+              <span id="codGenerado" style="font-family:var(--fh);font-size:2.5rem;font-weight:800;color:var(--accent);letter-spacing:8px;"></span>
+            </div>
+            <button type="button" id="btn-guardar-clave-captura" class="btn-secondary" style="margin-top:.8rem;">📸 Guardar Clave (Captura)</button>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="btnGenerar" class="btn-submit">🔒 Generar Mi Clave Permanente</button>
+            <button type="button" class="btn-back" id="btn-back-keygen">← Volver</button>
+          </div>
+        </form>
+      </section>
+
+      
+      <section id="view-mystery" class="card-view">
+        <h2 class="view-title">【 匿名箱 】 Caja del Misterio</h2>
+
+        <div class="mystery-info-card">
+          <p style="font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:.4rem; color:var(--accent);">
+            🕵️ Buzón 100% Anónimo y Privado
+          </p>
+          <p style="margin-bottom:.5rem;">
+            ¿Tienes alguna duda de la clase, sugerencia, comentario o petición que te da pena hacer en público? Escríbelo aquí para enviárselo directamente a tu docente.
+          </p>
+          <p style="font-size:.8rem; opacity:.88; border-top:1px dashed var(--fg); padding-top:.5rem;">
+            <strong>Disclaimer de Privacidad:</strong> Este buzón es <strong>100% privado y anónimo</strong>. No se solicitan ni serán revelados tus datos ni tu identidad bajo ninguna circunstancia. Por favor, mantén un <strong>buen lenguaje y respeto</strong> al redactar tu mensaje.
+          </p>
+        </div>
+
+        
+        <div id="mystery-chat-feed" class="mystery-chat-box">
+          <div style="align-self:flex-start; max-width:85%; background:var(--fg); color:var(--bg); padding:.75rem 1rem; border-radius:12px 12px 12px 2px; font-size:.88rem; line-height:1.45;">
+            👋 Bienvenido a la Caja del Misterio. Escribe abajo tu duda, sugerencia o petición; le llegará al correo del docente de forma 100% anónima.
+          </div>
+        </div>
+
+        <div id="alertMystery" class="alert-box"></div>
+
+        <form id="form-mystery">
+          <div class="hp-field" aria-hidden="true">
+            <label for="mys-website">Sitio web</label>
+            <input type="text" id="mys-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="input-group" style="margin-bottom:1rem;">
+            <label for="mys-message">Escribe tu mensaje anónimo *</label>
+            <textarea id="mys-message" rows="3" maxlength="800" required placeholder="Escribe aquí tu sugerencia, duda o petición para la clase..."></textarea>
+            <small class="helper-text" id="mys-char-count">0 / 800 caracteres · 100% anónimo y privado</small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btnEnviarMisterio" class="btn-submit">✉️ Enviar Mensaje Anónimo</button>
+            <button type="button" class="btn-back" id="btn-back-mystery">← Volver</button>
+          </div>
+        </form>
+      </section>
+
+      
+      <section id="view-aula-digital" class="card-view">
+        <div class="aula-shell">
+          <div class="aula-topbar">
+            <button type="button" class="aula-nav-pill" id="btn-back-aula">← Volver al Menú</button>
+            <div class="aula-topbar-right">
+              <div class="aula-topbar-logos" title="Grupo CENTED Academy Pro Education">
+                <img src="LOGO-lite.png" alt="Grupo CENTED" onerror="this.src='LOGO.png'">
+              </div>
+              <span id="aula-sync-badge" style="font-size:.74rem;font-weight:700;color:#64748b;"></span>
+              <button type="button" class="aula-nav-pill" id="btn-refresh-aula">🔄 Actualizar</button>
+            </div>
+          </div>
+          <div id="aula-welcome-mount"></div>
+          <div id="aula-sections-mount"></div>
+          <div id="aula-footer-mount"></div>
+          <div class="aula-admin-dock">
+            <button type="button" class="aula-admin-trigger" id="btn-aula-admin-open">🔐 Administración</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    
+    <script src="rebranding.js" defer></script>
+    <div id="eva-error-503" class="eva-503-overlay" role="alertdialog" aria-modal="true" aria-labelledby="eva-503-titulo">
+      <div class="eva-503-card">
+        <span class="eva-503-badge">ERROR 503 · SERVICE UNAVAILABLE</span>
+        <h3 id="eva-503-titulo">Servicio no disponible</h3>
+        <p id="eva-503-mensaje">
+          El servidor no respondió a tiempo o está recibiendo muchas solicitudes. Por favor, intenta nuevamente en unos segundos.
+        </p>
+        <code id="eva-503-detalle" class="eva-503-detalle">Motivo: Tiempo de espera agotado con el servidor</code>
+        <div class="eva-503-actions">
+          <button type="button" id="eva-503-cerrar" class="eva-503-btn eva-503-btn-secondary">Cerrar</button>
+          <button type="button" id="eva-503-reintentar" class="eva-503-btn eva-503-btn-primary">Reintentar ahora</button>
+        </div>
+      </div>
+    </div>
+  
+    
+    <div id="aula-admin-overlay" class="aula-admin-overlay" role="dialog" aria-modal="true" aria-labelledby="aula-admin-modal-title">
+      <div class="aula-admin-modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.75rem;">
+          <h3 id="aula-admin-modal-title" style="margin:0;font-size:1.05rem;font-weight:900;">🔐 Administración</h3>
+          <button type="button" id="btn-aula-admin-close" class="btn-secondary" style="padding:.35rem .7rem;font-size:.8rem;">✖ Cerrar</button>
+        </div>
+
+        <div id="aula-admin-step1">
+          <p style="font-size:.86rem;opacity:.85;margin:0 0 .75rem;">Ingresa la contraseña de administrador. Se enviará un código dinámico de 6 dígitos a tu Gmail para confirmar el acceso.</p>
+          <input type="password" id="aula-admin-pwd" autocomplete="new-password" spellcheck="false" autocapitalize="off" placeholder="Contraseña de administrador" style="width:100%;margin-bottom:.75rem;">
+          <button type="button" id="btn-aula-admin-send-otp" class="btn-primary" style="width:100%;">📩 Solicitar código dinámico al Gmail</button>
+        </div>
+
+        <div id="aula-admin-step2" style="display:none;">
+          <p id="aula-admin-otp-msg" style="font-size:.86rem;opacity:.9;margin:0 0 .75rem;"></p>
+          <input type="text" id="aula-admin-otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" spellcheck="false" placeholder="Código de 6 dígitos" style="width:100%;margin-bottom:.75rem;text-align:center;font-size:1.15rem;letter-spacing:.25em;font-weight:800;">
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button type="button" id="btn-aula-admin-verify-otp" class="btn-primary" style="flex:1;">🔓 Verificar y Desbloquear</button>
+            <button type="button" id="btn-aula-admin-resend" class="btn-secondary" style="padding:.6rem .9rem;">🔄 Nuevo código</button>
+          </div>
+        </div>
+
+        <div id="aula-admin-step3" style="display:none;">
+          <div style="font-weight:900;font-size:1rem;" id="aula-admin-unlocked-title"></div>
+          <div class="aula-admin-content-box" id="aula-admin-unlocked-body"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.85rem;gap:.5rem;flex-wrap:wrap;">
+            <span id="aula-admin-unlocked-date" style="font-size:.75rem;opacity:.7;"></span>
+            <button type="button" id="btn-aula-admin-lock" class="btn-secondary" style="padding:.45rem .85rem;font-size:.82rem;">🔒 Bloquear sesión</button>
+          </div>
+        </div>
+
+        <div id="aula-admin-error" class="alert-box" style="display:none;margin-top:.75rem;"></div>
+      </div>
+    </div>
+
+  </body>
+</html>
